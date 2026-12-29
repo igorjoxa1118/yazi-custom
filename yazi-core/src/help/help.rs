@@ -24,6 +24,31 @@ pub struct Help {
 	pub height: u16,
 }
 
+fn sort_bindings(bindings: &mut [ChordArc]) {
+	bindings.sort_by_cached_key(|chord| {
+		let key = chord.on();
+		let group = if chord.on.len() > 1 {
+			7
+		} else if key.starts_with("<C-") {
+			2
+		} else if key.starts_with("<A-") {
+			3
+		} else if key.starts_with("<D-") {
+			4
+		} else if key.starts_with("<S-") {
+			1
+		} else if key.starts_with('<') {
+			5
+		} else if key.chars().next().is_some_and(char::is_uppercase) {
+			1
+		} else {
+			0
+		};
+
+		(group, key.to_lowercase(), key)
+	});
+}
+
 impl Help {
 	pub fn r#type(&mut self, key: &KeyEvent) -> Result<bool> {
 		if !self.input.r#type(key)? {
@@ -45,6 +70,7 @@ impl Help {
 			self.bindings = Self::filter_chords(&KEYMAP.chords(self.layer), kw);
 		}
 
+		sort_bindings(&mut self.bindings);
 		render!(self.scroll(0));
 	}
 
