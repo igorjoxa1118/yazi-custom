@@ -65,7 +65,7 @@ impl TaskIn for ProcessInBlock {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Blocking command: {}", self.cmd.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Команда с ожиданием завершения: {}", self.cmd.display()).into() }
 }
 
 impl From<ProcessInBlock> for ShellOpt {
@@ -92,7 +92,7 @@ impl TaskIn for ProcessInOrphan {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Orphan command: {}", self.cmd.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Отсоединённая команда: {}", self.cmd.display()).into() }
 }
 
 impl From<ProcessInOrphan> for ShellOpt {
@@ -119,7 +119,7 @@ impl TaskIn for ProcessInBg {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Background command: {}", self.cmd.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Фоновая команда: {}", self.cmd.display()).into() }
 }
 
 impl From<ProcessInBg> for ShellOpt {

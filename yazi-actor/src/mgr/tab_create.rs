@@ -19,8 +19,8 @@ impl Actor for TabCreate {
 	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
 		if cx.tabs().len() >= MAX_TABS {
 			succ!(NotifyProxy::push_warn(
-				"Too many tabs",
-				"You can only open up to 9 tabs at the same time."
+				"Слишком много вкладок",
+				"Можно одновременно открыть не более 9 вкладок."
 			));
 		}
 

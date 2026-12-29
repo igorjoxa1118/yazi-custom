@@ -16,21 +16,21 @@ impl Actor for Reveal {
 	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
 		let Some((trail, child)) = form.target.pair() else { succ!() };
 
-		// Cd to the trail directory
+		// Перейти в каталог, содержащий путь
 		act!(mgr:cd, cx, (trail, form.source))?;
 
-		// Try to hover over the child file
+		// Попытаться перейти к вложенному файлу
 		let tab = cx.tab_mut();
 		render!(tab.current.hover(child));
 
-		// If the child is not hovered, which means it doesn't exist,
-		// create a dummy file
+		// Если вложенный файл не удалось выбрать, значит, он не существует;
+		// создать фиктивный файл
 		if !form.no_dummy && tab.hovered().is_none_or(|f| f.key() != child) {
 			let op = FilesOp::Creating(trail.into(), vec![File::from_dummy(&form.target, None)]);
 			tab.current.update_pub(tab.id, op);
 		}
 
-		// Now, we can safely hover over the target
+		// Теперь можно безопасно выбрать целевой файл
 		act!(mgr:hover, cx, Some(child.into()))?;
 
 		act!(mgr:peek, cx)?;

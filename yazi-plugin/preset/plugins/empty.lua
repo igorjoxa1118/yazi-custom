@@ -5,12 +5,12 @@ function M.msg(job, s) ya.preview_widget(job, ui.Text(ui.Line(s):reverse()):area
 function M:peek(job)
 	local url = job.file.url
 	if not url:starts_with("/sys/") and not url:starts_with("/proc/") then
-		return self.msg(job, "Empty file")
+		return self.msg(job, "Пустой файл")
 	end
 
 	local fd, err = fs.access():read(true):open(url)
 	if not fd then
-		return self.msg(job, "Failed to open file: " .. err)
+		return self.msg(job, "Не удалось открыть файл: " .. err)
 	end
 
 	local lines, err = M.read_up_to(fd, job.skip, job.area.h)
@@ -19,7 +19,7 @@ function M:peek(job)
 	if not lines then
 		self.msg(job, tostring(err))
 	elseif lines.n == 0 then
-		self.msg(job, "Empty file")
+		self.msg(job, "Пустой файл")
 	elseif job.skip > 0 and lines.n < job.skip + job.area.h then
 		ya.emit("peek", { math.max(0, lines.n - job.area.h), only_if = url, upper_bound = true })
 	else
@@ -39,14 +39,14 @@ function M.read_up_to(fd, skip, limit)
 	while true do
 		local chunk, err = fd:read(4096)
 		if not chunk then
-			return nil, Err("Failed to read file: %s", err)
+			return nil, Err("Не удалось прочитать файл: %s", err)
 		elseif chunk == "" then
 			break
 		end
 
 		seen = seen + #chunk
 		if seen > 5242880 then
-			return nil, Err("File too large")
+			return nil, Err("Файл слишком большой")
 		end
 
 		for line in chunk:gmatch("[^\n]*\n?") do

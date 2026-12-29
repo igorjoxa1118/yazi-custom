@@ -52,7 +52,7 @@ impl Actor for Rename {
 			}
 
 			let Some(Ok(new)) = old.parent().map(|u| u.try_join(name)) else {
-				bail!("Failed to join new name with parent directory");
+				bail!("Не удалось сформировать путь из нового имени и родительского каталога");
 			};
 
 			if form.force || Self::try_ask(&old, &new).await? {

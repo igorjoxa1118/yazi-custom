@@ -15,7 +15,7 @@ pub struct Help {
 	pub position: Position,
 	pub bindings: Vec<ChordArc>,
 
-	// Filter
+	// Фильтр
 	pub input:   Input,
 	pub keyword: String,
 
@@ -104,13 +104,13 @@ impl Help {
 impl Help {
 	pub fn padding(&self) -> Padding { Padding::new(1, 1, 1, 1) }
 
-	// --- Bindings
+	// --- Сочетания клавиш
 	pub fn window(&self) -> &[ChordArc] {
 		let end = (self.offset + self.limit()).min(self.bindings.len());
 		&self.bindings[self.offset..end]
 	}
 
-	// --- Cursor
+	// --- Курсор
 	pub(crate) fn cursor(&self) -> Option<u16> { self.visible.then_some(self.input.cursor()) }
 
 	pub fn rel_cursor(&self) -> usize { self.cursor - self.offset }

@@ -78,10 +78,10 @@ impl Actor for EscapeVisual {
 			tab.selected.remove_many(files);
 		} else if files.len() != tab.selected.add_many(files) {
 			NotifyProxy::push_warn(
-				"Escape visual mode",
-				"Some files cannot be selected, due to path nesting conflict.",
+				"Выход из визуального режима",
+				"Некоторые файлы нельзя выделить из-за конфликта вложенности путей.",
 			);
-			bail!("Some files cannot be selected, due to path nesting conflict.");
+			bail!("Некоторые файлы нельзя выделить из-за конфликта вложенности путей.");
 		}
 
 		succ!(true)

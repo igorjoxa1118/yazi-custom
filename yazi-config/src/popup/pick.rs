@@ -6,7 +6,7 @@ use crate::popup::PickCfg;
 
 #[derive(Deserialize, DeserializeOver, DeserializeOver2)]
 pub struct Pick {
-	// open
+	// Открытие
 	open_title:  String,
 	open_origin: Origin,
 	open_offset: Offset,

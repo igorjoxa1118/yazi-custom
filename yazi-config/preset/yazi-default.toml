@@ -1,5 +1,5 @@
-# A TOML linter such as Tombi can use this schema to validate your config.
-# If you encounter any problems, please file an issue at https://github.com/yazi-rs/schemas.
+# Для проверки конфигурации TOML можно использовать валидатор Tombi.
+# Если возникнут проблемы, сообщите о них в репозитории схем: https://github.com/yazi-rs/schemas.
 
 #:schema https://yazi-rs.github.io/schemas/yazi.json
 
@@ -36,59 +36,59 @@ edit = [
 	{ run = "code -w %s",       desc = "code (block)", for = "windows", block = true },
 ]
 play = [
-	{ run = "xdg-open %s1",    desc = "Play", for = "linux", orphan = true },
-	{ run = "open %s",         desc = "Play", for = "macos" },
-	{ run = 'start "" %s1',    desc = "Play", for = "windows", orphan = true },
-	{ run = "termux-open %s1", desc = "Play", for = "android" },
-	{ run = "mediainfo %s1; echo 'Press enter to exit'; read _", block = true, desc = "Show media info", for = "unix" },
-	{ run = "mediainfo %s1 & pause", block = true, desc = "Show media info", for = "windows" },
+	{ run = "xdg-open %s1",    desc = "Воспроизвести", for = "linux", orphan = true },
+	{ run = "open %s",         desc = "Воспроизвести", for = "macos" },
+	{ run = 'start "" %s1',    desc = "Воспроизвести", for = "windows", orphan = true },
+	{ run = "termux-open %s1", desc = "Воспроизвести", for = "android" },
+	{ run = "mediainfo %s1; echo 'Press enter to exit'; read _", block = true, desc = "Показать сведения о медиафайле", for = "unix" },
+	{ run = "mediainfo %s1 & pause", block = true, desc = "Показать сведения о медиафайле", for = "windows" },
 ]
 open = [
-	{ run = "xdg-open %s1",    desc = "Open", for = "linux" },
-	{ run = "open %s",         desc = "Open", for = "macos" },
-	{ run = 'start "" %s1',    desc = "Open", for = "windows", orphan = true },
-	{ run = "termux-open %s1", desc = "Open", for = "android" },
+	{ run = "xdg-open %s1",    desc = "Открыть", for = "linux" },
+	{ run = "open %s",         desc = "Открыть", for = "macos" },
+	{ run = 'start "" %s1',    desc = "Открыть", for = "windows", orphan = true },
+	{ run = "termux-open %s1", desc = "Открыть", for = "android" },
 ]
 reveal = [
-	{ run = "xdg-open %d1",         desc = "Reveal", for = "linux" },
-	{ run = "open -R %s1",          desc = "Reveal", for = "macos" },
-	{ run = "explorer /select,%s1", desc = "Reveal", for = "windows", orphan = true },
-	{ run = "termux-open %d1",      desc = "Reveal", for = "android" },
-	{ run = "clear; exiftool %s1; echo 'Press enter to exit'; read _", desc = "Show EXIF", for = "unix", block = true },
+	{ run = "xdg-open %d1",         desc = "Показать в файловом менеджере", for = "linux" },
+	{ run = "open -R %s1",          desc = "Показать в файловом менеджере", for = "macos" },
+	{ run = "explorer /select,%s1", desc = "Показать в файловом менеджере", for = "windows", orphan = true },
+	{ run = "termux-open %d1",      desc = "Показать в файловом менеджере", for = "android" },
+	{ run = "clear; exiftool %s1; echo 'Press enter to exit'; read _", desc = "Показать данные EXIF", for = "unix", block = true },
 ]
 extract = [
-	{ run = "ya pub extract --list %s", desc = "Extract here" },
+	{ run = "ya pub extract --list %s", desc = "Распаковать сюда" },
 ]
 download = [
-	{ run = "ya emit download --open %S", desc = "Download and open" },
-	{ run = "ya emit download %S",        desc = "Download" },
+	{ run = "ya emit download --open %S", desc = "Скачать и открыть" },
+	{ run = "ya emit download %S",        desc = "Скачать" },
 ]
 trash = [
-	{ run = "ya pub trash-restore --list %S", desc = "Restore selected files" },
-	{ run = "ya pub trash-empty --list %S",   desc = "Empty trash bin" },
+	{ run = "ya pub trash-restore --list %S", desc = "Восстановить выбранные файлы" },
+	{ run = "ya pub trash-empty --list %S",   desc = "Очистить корзину" },
 ]
 
 [open]
 rules = [
-	# Folder
+	# Каталоги
 	{ mime = "folder/*", use = [ "edit", "open", "reveal" ] },
-	# Text
+	# Текстовые файлы
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
-	# Image
+	# Изображения
 	{ mime = "image/*", use = [ "open", "reveal" ] },
-	# Media
+	# Мультимедиа
 	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
-	# Code
+	# Код
 	{ mime = "application/{json,ndjson,javascript,wine-extension-ini}", use = [ "edit", "reveal" ] },
-	# Archive
+	# Архивы
 	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", use = [ "extract", "reveal" ] },
-	# Empty file
+	# Пустые файлы
 	{ mime = "inode/empty", use = [ "edit", "reveal" ] },
-	# Virtual file system
+	# Виртуальная файловая система
 	{ mime = "vfs/{absent,stale}", use = "download" },
-	# Trash
+	# Корзина
 	{ mime = "trash/**", use = [ "open", "trash" ] },
-	# Fallback
+	# Правило по умолчанию
 	{ url = "*", use = [ "open", "reveal" ] },
 ]
 
@@ -105,152 +105,152 @@ suppress_preload = false
 
 [plugin]
 fetchers = [
-	# MIME-type
+	# Тип MIME
 	{ url = "*/",         run = "mime.dir",    prio = "high", group = "mime" },
 	{ url = "local://*",  run = "mime.local",  prio = "high", group = "mime" },
 	{ url = "trash://*",  run = "mime.trash",  prio = "high", group = "mime" },
 	{ url = "remote://*", run = "mime.remote", prio = "high", group = "mime" },
 ]
 spotters = [
-	# Multi-file
+	# Несколько файлов
 	{ mime = "multi/*", run = "multi" },
-	# Folder
+	# Каталоги
 	{ mime = "folder/*", run = "folder" },
-	# Code
+	# Код
 	{ mime = "text/*", run = "code" },
 	{ mime = "application/{mbox,javascript,wine-extension-ini}", run = "code" },
-	# Image
+	# Изображения
 	{ mime = "image/{avif,hei?,jxl}", run = "magick" },
 	{ mime = "image/svg+xml", run = "svg" },
 	{ mime = "image/*", run = "image" },
-	# Video
+	# Видео
 	{ mime = "video/*", run = "video" },
-	# Virtual file system
+	# Виртуальная файловая система
 	{ mime = "vfs/*", run = "vfs" },
-	# Trash
+	# Корзина
 	{ mime = "trash/**", run = "trash" },
-	# Error
+	# Ошибки
 	{ mime = "null/*", run = "null" },
-	# Fallback
+	# Правило по умолчанию
 	{ url = "*", run = "file" },
 	{ url = "*/", run = "file" },
 ]
 preloaders = [
-	# Image
+	# Изображения
 	{ mime = "image/{avif,hei?,jxl}", run = "magick" },
 	{ mime = "image/svg+xml", run = "svg" },
 	{ mime = "image/*", run = "image" },
-	# Video
+	# Видео
 	{ mime = "video/*", run = "video" },
-	# PDF
+	# PDF-документы
 	{ mime = "application/pdf", run = "pdf" },
-	# Font
+	# Шрифты
 	{ mime = "font/*", run = "font" },
 	{ mime = "application/ms-opentype", run = "font" },
-	# Trash
+	# Корзина
 	{ mime = "trash/**", run = "trash" },
 ]
 previewers = [
 	{ mime = "folder/*", run = "folder" },
-	# Code
+	# Код
 	{ mime = "text/*", run = "code" },
 	{ mime = "application/{mbox,javascript,wine-extension-ini}", run = "code" },
-	# JSON
+	# Файлы JSON
 	{ mime = "application/{json,ndjson}", run = "json" },
-	# Image
+	# Изображения
 	{ mime = "image/{avif,hei?,jxl}", run = "magick" },
 	{ mime = "image/svg+xml", run = "svg" },
 	{ mime = "image/*", run = "image" },
-	# Video
+	# Видео
 	{ mime = "video/*", run = "video" },
-	# PDF
+	# PDF-документы
 	{ mime = "application/pdf", run = "pdf" },
-	# Archive
+	# Архивы
 	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", run = "archive" },
 	{ mime = "application/{debian*-package,redhat-package-manager,rpm,android.package-archive}", run = "archive" },
 	{ url = "*.{AppImage,appimage}", run = "archive" },
-	# Virtual Disk / Disk Image
+	# Виртуальные диски и образы дисков
 	{ mime = "application/{iso9660-image,qemu-disk,ms-wim,apple-diskimage}", run = "archive" },
 	{ mime = "application/virtualbox-{vhd,vhdx}", run = "archive" },
 	{ url = "*.{img,fat,ext,ext2,ext3,ext4,squashfs,ntfs,hfs,hfsx}", run = "archive" },
-	# Font
+	# Шрифты
 	{ mime = "font/*", run = "font" },
 	{ mime = "application/ms-opentype", run = "font" },
-	# Empty file
+	# Пустые файлы
 	{ mime = "inode/empty", run = "empty" },
-	# Virtual file system
+	# Виртуальная файловая система
 	{ mime = "vfs/*", run = "vfs" },
-	# Trash
+	# Корзина
 	{ mime = "trash/**", run = "trash" },
-	# Error
+	# Ошибки
 	{ mime = "null/*", run = "null" },
-	# Fallback
+	# Правило по умолчанию
 	{ url = "*", run = "file" },
 ]
 
 [input]
 cursor_blink = false
 
-# cd
-cd_title  = "Change directory:"
+# Переход в каталог
+cd_title  = "Перейти в каталог:"
 cd_origin = "top-center"
 cd_offset = [ 0, 2, 50, 3 ]
 
-# create
-create_title  = [ "Create:", "Create (dir):" ]
+# Создание
+create_title  = [ "Создать файл:", "Создать каталог:" ]
 create_origin = "top-center"
 create_offset = [ 0, 2, 50, 3 ]
 
-# rename
-rename_title  = "Rename:"
+# Переименование
+rename_title  = "Переименовать:"
 rename_origin = "hovered"
 rename_offset = [ 0, 1, 50, 3 ]
 
 # filter
-filter_title  = "Filter:"
+filter_title  = "Фильтр:"
 filter_origin = "top-center"
 filter_offset = [ 0, 2, 50, 3 ]
 
-# find
-find_title  = [ "Find next:", "Find previous:" ]
+# Поиск
+find_title  = [ "Найти следующее:", "Найти предыдущее:" ]
 find_origin = "top-center"
 find_offset = [ 0, 2, 50, 3 ]
 
-# search
-search_title  = "Search via {n}:"
+# Поиск файлов
+search_title  = "Поиск с помощью {n}:"
 search_origin = "top-center"
 search_offset = [ 0, 2, 50, 3 ]
 
-# shell
-shell_title  = [ "Shell:", "Shell (block):" ]
+# Командная оболочка
+shell_title  = [ "Команда оболочки:", "Команда оболочки (с ожиданием):" ]
 shell_origin = "top-center"
 shell_offset = [ 0, 2, 50, 3 ]
 
 [confirm]
-# trash
-trash_title 	= "Trash {n} selected file{s}?"
+# Корзина
+trash_title 	= "Поместить в корзину выбранные файлы ({n})?"
 trash_origin	= "center"
 trash_offset	= [ 0, 0, 70, 20 ]
 
-# delete
-delete_title 	= "Permanently delete {n} selected file{s}?"
+# Удаление
+delete_title 	= "Безвозвратно удалить выбранные файлы ({n})?"
 delete_origin	= "center"
 delete_offset	= [ 0, 0, 70, 20 ]
 
-# overwrite
-overwrite_title  = "Overwrite file?"
-overwrite_body   = "Will overwrite the following file:"
+# Перезапись
+overwrite_title  = "Перезаписать файл?"
+overwrite_body   = "Будет перезаписан следующий файл:"
 overwrite_origin = "center"
 overwrite_offset = [ 0, 0, 50, 15 ]
 
-# quit
-quit_title  = "Quit?"
-quit_body   = "There are unfinished tasks, quit anyway?\n(Open task manager with default key 'w')"
+# Выход
+quit_title  = "Выйти из Yazi?"
+quit_body   = "Остались незавершённые задачи. Всё равно выйти?\n(Открыть диспетчер задач клавишей «w»)"
 quit_origin = "center"
 quit_offset = [ 0, 0, 50, 15 ]
 
 [pick]
-open_title  = "Open with:"
+open_title  = "Открыть с помощью:"
 open_origin = "hovered"
 open_offset = [ 0, 1, 50, 7 ]
 

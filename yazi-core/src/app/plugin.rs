@@ -86,7 +86,7 @@ impl PluginOpt {
 	}
 }
 
-// --- Mode
+// --- Режим
 #[derive(Clone, Copy, Debug, Default, Deserialize, EnumString, Eq, PartialEq)]
 #[serde(rename_all = "kebab-case")]
 #[strum(serialize_all = "kebab-case")]
@@ -106,7 +106,7 @@ impl PluginMode {
 	}
 }
 
-// --- Method
+// --- Метод
 #[derive(Clone, Copy, Debug, Default, Deserialize, EnumString, Eq, IntoStaticStr, PartialEq)]
 #[serde(rename_all = "kebab-case")]
 #[strum(serialize_all = "kebab-case")]
@@ -117,7 +117,7 @@ pub enum PluginMethod {
 	Seek,
 }
 
-// --- Callback
+// --- Обратный вызов
 pub trait PluginCallback:
 	FnOnce(&Lua, Table) -> mlua::Result<()> + Send + Sync + DynClone + 'static
 {

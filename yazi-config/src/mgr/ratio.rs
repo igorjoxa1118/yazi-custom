@@ -32,7 +32,7 @@ impl TryFrom<[u16; 3]> for MgrRatio {
 	}
 }
 
-// TODO: remove ---
+// TODO: удалить ---
 impl MgrRatio {
 	fn at(self, idx: usize) -> Option<u16> {
 		match idx {
@@ -110,4 +110,4 @@ impl UserData for MgrRatio {
 		});
 	}
 }
-// --- TODO: remove
+// --- TODO: удалить

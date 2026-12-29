@@ -69,7 +69,7 @@ impl UserData for File {
 				lua,
 				"{}: `File:icon()` is deprecated, use `th.icon:match(file)` instead"
 			);
-			// TODO: use a cache
+			// TODO: использовать кэш
 			Ok(yazi_config::THEME.icon.matches(me, me.is_hovered()))
 		});
 		methods.add_method("size", |_, me, ()| {

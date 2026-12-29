@@ -66,17 +66,17 @@ impl FromStr for Pattern {
 	type Err = anyhow::Error;
 
 	fn from_str(s: &str) -> Result<Self, Self::Err> {
-		// Trim leading case-sensitive indicator
+		// Удалить начальный маркер чувствительности к регистру
 		let a = s.trim_start_matches(r"\s");
 
-		// Parse the URL scheme if present
+		// Определить схему URL, если она указана
 		let (scheme, skip) = PatternScheme::parse(a)?;
 		let b = &a[skip..];
 
-		// Trim the ending slash which indicates a directory
+		// Удалить завершающий слеш, обозначающий каталог
 		let c = b.trim_end_matches('/');
 
-		// Check whether it's a filename pattern or a full path pattern
+		// Проверить, является ли шаблон шаблоном имени файла или полного пути
 		let sep_lit = c.contains('/');
 
 		let inner = GlobBuilder::new(c)
@@ -104,7 +104,7 @@ impl Mixable for Pattern {
 	fn any_dir(&self) -> bool { self.is_star && self.is_dir && self.scheme.is_any() }
 }
 
-// --- Scheme
+// --- Схема
 #[derive(Clone, Debug, EnumIs)]
 enum PatternScheme {
 	Any,
@@ -127,7 +127,7 @@ impl PatternScheme {
 			"remote" => Self::Remote,
 			"virtual" => Self::Virtual,
 
-			"" => bail!("Invalid URL pattern: scheme is empty"),
+			"" => bail!("Некорректный шаблон URL: схема не указана"),
 			other => Self::Custom(other.to_owned()),
 		};
 
@@ -146,7 +146,7 @@ impl PatternScheme {
 	}
 }
 
-// --- Tests
+// --- Тесты
 #[cfg(test)]
 mod tests {
 	use yazi_shared::url::UrlCow;
@@ -162,23 +162,23 @@ mod tests {
 	fn test_unix() {
 		yazi_shared::init_tests();
 
-		// Wildcard
+		// Подстановочный шаблон
 		assert!(matches("*", "/foo"));
 		assert!(matches("*", "/foo/bar"));
 		assert!(matches("**", "foo"));
 		assert!(matches("**", "/foo"));
 		assert!(matches("**", "/foo/bar"));
 
-		// Filename
+		// Имя файла
 		assert!(matches("*.md", "foo.md"));
 		assert!(matches("*.md", "/foo.md"));
 		assert!(matches("*.md", "/foo/bar.md"));
 
-		// 1-star
+		// Одна звёздочка
 		assert!(matches("/*", "/foo"));
 		assert!(matches("/*/*.md", "/foo/bar.md"));
 
-		// 2-star
+		// Две звёздочки
 		assert!(matches("/**", "/foo"));
 		assert!(matches("/**", "/foo/bar"));
 		assert!(matches("**/**", "/foo"));
@@ -186,7 +186,7 @@ mod tests {
 		assert!(matches("/**/*", "/foo"));
 		assert!(matches("/**/*", "/foo/bar"));
 
-		// Failures
+		// Ошибочные случаи
 		assert!(!matches("/*/*", "/foo"));
 		assert!(!matches("/*/*.md", "/foo.md"));
 		assert!(!matches("/*", "/foo/bar"));
@@ -198,23 +198,23 @@ mod tests {
 	fn test_windows() {
 		yazi_shared::init_tests();
 
-		// Wildcard
+		// Подстановочный шаблон
 		assert!(matches("*", r#"C:\foo"#));
 		assert!(matches("*", r#"C:\foo\bar"#));
 		assert!(matches("**", r#"foo"#));
 		assert!(matches("**", r#"C:\foo"#));
 		assert!(matches("**", r#"C:\foo\bar"#));
 
-		// Filename
+		// Имя файла
 		assert!(matches("*.md", r#"foo.md"#));
 		assert!(matches("*.md", r#"C:\foo.md"#));
 		assert!(matches("*.md", r#"C:\foo\bar.md"#));
 
-		// 1-star
+		// Одна звёздочка
 		assert!(matches(r#"C:/*"#, r#"C:\foo"#));
 		assert!(matches(r#"C:/*/*.md"#, r#"C:\foo\bar.md"#));
 
-		// 2-star
+		// Две звёздочки
 		assert!(matches(r#"C:/**"#, r#"C:\foo"#));
 		assert!(matches(r#"C:/**"#, r#"C:\foo\bar"#));
 		assert!(matches(r#"**/**"#, r#"C:\foo"#));
@@ -222,11 +222,11 @@ mod tests {
 		assert!(matches(r#"C:/**/*"#, r#"C:\foo"#));
 		assert!(matches(r#"C:/**/*"#, r#"C:\foo\bar"#));
 
-		// Drive letter
+		// Буква диска
 		assert!(matches(r#"*:/*"#, r#"C:\foo"#));
 		assert!(matches(r#"*:/**/*.md"#, r#"C:\foo\bar.md"#));
 
-		// Failures
+		// Ошибочные случаи
 		assert!(!matches(r#"C:/*/*"#, r#"C:\foo"#));
 		assert!(!matches(r#"C:/*/*.md"#, r#"C:\foo.md"#));
 		assert!(!matches(r#"C:/*"#, r#"C:\foo\bar"#));

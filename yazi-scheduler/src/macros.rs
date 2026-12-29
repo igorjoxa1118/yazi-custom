@@ -50,7 +50,7 @@ macro_rules! impl_from_prog {
 macro_rules! dispatch_progress {
 	($value:expr, $method:ident) => {
 		match $value {
-			// File
+			// Файловые операции
 			$crate::TaskProg::FileCopy(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::FileMove(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::FileLink(p) => $crate::Progress::$method(p),
@@ -59,17 +59,17 @@ macro_rules! dispatch_progress {
 			$crate::TaskProg::FileTrash(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::FileDownload(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::FileUpload(p) => $crate::Progress::$method(p),
-			// Plugin
+			// Плагины
 			$crate::TaskProg::PluginEntry(p) => $crate::Progress::$method(p),
-			// Prework
+			// Подготовительный этап
 			$crate::TaskProg::Fetch(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::Preload(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::Size(p) => $crate::Progress::$method(p),
-			// Process
+			// Процессы
 			$crate::TaskProg::ProcessBlock(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::ProcessOrphan(p) => $crate::Progress::$method(p),
 			$crate::TaskProg::ProcessBg(p) => $crate::Progress::$method(p),
-			// Custom
+			// Пользовательские задачи
 			$crate::TaskProg::Custom(p) => $crate::Progress::$method(p),
 		}
 	};

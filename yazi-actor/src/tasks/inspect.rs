@@ -38,11 +38,11 @@ impl Actor for Inspect {
 				task.logs.clone()
 			};
 
-			// Stop the app and clear the terminal
+			// Остановить приложение и очистить терминал
 			AppProxy::stop().await;
 			writeln!(TTY.writer(), "{}", EraseDisplay::All).ok();
 
-			// Print the buffered logs
+			// Вывести накопленные журналы
 			TTY.writer().write_all(buffered.as_bytes()).ok();
 			TTY.writer().flush().ok();
 
@@ -58,7 +58,7 @@ impl Actor for Inspect {
 					}
 					_ = time::sleep(time::Duration::from_millis(500)) => {
 						if !ongoing.lock().exists(id) {
-							writef!(TTY.writer(), "Task finished, press `q` to quit\r\n").ok();
+							writef!(TTY.writer(), "Задача завершена, нажмите `q` для выхода\r\n").ok();
 							break;
 						}
 					},

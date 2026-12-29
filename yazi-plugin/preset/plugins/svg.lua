@@ -39,7 +39,7 @@ function M:preload(job)
 
 	local child, err = cmd:arg({ tostring(job.file.path), tostring(cache) }):spawn()
 	if not child then
-		return true, Err("Failed to start `resvg`, error: %s", err)
+		return true, Err("Не удалось запустить `resvg`: %s", err)
 	end
 
 	local status, err
@@ -66,9 +66,9 @@ function M:preload(job)
 	end
 
 	if not status then
-		return true, Err("Error while running `resvg`: %s", err)
+		return true, Err("Ошибка при выполнении `resvg`: %s", err)
 	elseif not status.success then
-		return false, Err("`resvg` exited with error code: %s", status.code)
+		return false, Err("`resvg` завершился с кодом ошибки: %s", status.code)
 	else
 		return true
 	end

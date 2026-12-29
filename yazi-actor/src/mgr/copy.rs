@@ -58,7 +58,7 @@ impl Actor for Copy {
 			}
 		}
 
-		// Copy the CWD path regardless even if the directory is empty
+		// Копировать путь текущего каталога, даже если каталог пуст
 		if s.is_empty() && matches!(&*form.r#type, "dirpath" | "dirname") {
 			s.extend_from_slice(&form.separator.transform(&cx.current().content_path()));
 		} else if s.is_empty() && form.r#type == "dirurl" {

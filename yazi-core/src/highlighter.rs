@@ -70,7 +70,7 @@ impl Highlighter {
 		let mut inspected = 0u16;
 		while self.reader.read_until(b'\n', &mut buf).is_ok_and(|n| n > 0) {
 			if Self::is_binary(&buf, &mut inspected) {
-				Err(anyhow!("Binary file"))?;
+				Err(anyhow!("Бинарный файл"))?;
 			}
 
 			let remaining = Self::normalize_control_chars(&mut buf);
@@ -243,18 +243,18 @@ impl Highlighter {
 		}))
 	}
 
-	// Copied from https://github.com/sharkdp/bat/blob/master/src/terminal.rs
+	// Скопировано из https://github.com/sharkdp/bat/blob/master/src/terminal.rs
 	fn to_ansi_color(color: highlighting::Color) -> Option<ratatui_core::style::Color> {
 		if color.a == 0 {
-			// Themes can specify one of the user-configurable terminal colors by
-			// encoding them as #RRGGBBAA with AA set to 00 (transparent) and RR set
-			// to the 8-bit color palette number. The built-in themes ansi, base16,
-			// and base16-256 use this.
+			// Темы могут задавать один из пользовательских цветов терминала,
+			// кодируя его в формате #RRGGBBAA: AA должно быть равно 00 (прозрачность), а RR
+			// — номер цвета в 8-битной палитре. Встроенные темы ansi, base16
+			// и base16-256 используют этот способ.
 			Some(match color.r {
-				// For the first 8 colors, use the Color enum to produce ANSI escape
-				// sequences using codes 30-37 (foreground) and 40-47 (background).
-				// For example, red foreground is \x1b[31m. This works on terminals
-				// without 256-color support.
+				// Для первых восьми цветов используется перечисление Color, формирующее ANSI-последовательности
+				// с кодами 30–37 для текста и 40–47 для фона.
+				// Например, красный цвет текста задаётся последовательностью \x1b[31m. Это работает в терминалах
+				// без поддержки 256 цветов.
 				0x00 => ratatui_core::style::Color::Black,
 				0x01 => ratatui_core::style::Color::Red,
 				0x02 => ratatui_core::style::Color::Green,
@@ -263,20 +263,20 @@ impl Highlighter {
 				0x05 => ratatui_core::style::Color::Magenta,
 				0x06 => ratatui_core::style::Color::Cyan,
 				0x07 => ratatui_core::style::Color::White,
-				// For all other colors, use Fixed to produce escape sequences using
-				// codes 38;5 (foreground) and 48;5 (background). For example,
-				// bright red foreground is \x1b[38;5;9m. This only works on
-				// terminals with 256-color support.
+				// Для остальных цветов используется Fixed, формирующий управляющие последовательности
+				// с кодами 38;5 для текста и 48;5 для фона. Например,
+				// ярко-красный цвет текста задаётся последовательностью \x1b[38;5;9m. Это работает только в терминалах
+				// с поддержкой 256 цветов.
 				//
-				// TODO: When ansi_term adds support for bright variants using codes
-				// 90-97 (foreground) and 100-107 (background), we should use those
-				// for values 0x08 to 0x0f and only use Fixed for 0x10 to 0xff.
+				// TODO: Когда ansi_term добавит поддержку ярких вариантов с кодами
+				// 90–97 для текста и 100–107 для фона, следует использовать их
+				// для значений от 0x08 до 0x0f, а Fixed оставить только для диапазона 0x10–0xff.
 				n => ratatui_core::style::Color::Indexed(n),
 			})
 		} else if color.a == 1 {
-			// Themes can specify the terminal's default foreground/background color
-			// (i.e. no escape sequence) using the encoding #RRGGBBAA with AA set to
-			// 01. The built-in theme ansi uses this.
+			// Темы могут задавать стандартные цвета текста и фона терминала
+			// (то есть без управляющей последовательности), используя формат #RRGGBBAA, где AA равно
+			// 01. Этот способ используется во встроенной теме ansi.
 			None
 		} else {
 			Some(ratatui_core::style::Color::Rgb(color.r, color.g, color.b))

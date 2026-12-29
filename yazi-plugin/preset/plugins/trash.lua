@@ -38,9 +38,15 @@ local function files(parent, ents)
 end
 
 local function notify(action, err)
+	local actions = {
+		restore = "восстановить",
+		empty = "очистить",
+		open = "открыть",
+	}
+
 	ya.notify {
-		title = "Trash",
-		content = string.format("Failed to %s: %s", action, err),
+		title = "Корзина",
+		content = string.format("Не удалось %s: %s", actions[action] or action, err),
 		level = "error",
 		timeout = 10,
 	}
@@ -138,7 +144,7 @@ function M:setup()
 				ya.emit("refresh", {})
 			end
 			if failed ~= 0 then
-				notify("restore", string.format("%d item(s) could not be restored: %s", failed, first))
+				notify("restore", string.format("Не удалось восстановить элементов: %d. %s", failed, first))
 			end
 		end)
 	end)
@@ -147,8 +153,8 @@ function M:setup()
 		ya.async(function()
 			local confirmed = ya.confirm {
 				pos = { "center", w = 60, h = 10 },
-				title = ui.Line("Empty trash?"):style(th.confirm.title),
-				body = ui.Text("All items in the trash will be permanently deleted."),
+				title = ui.Line("Очистить корзину?"):style(th.confirm.title),
+				body = ui.Text("Все элементы корзины будут удалены безвозвратно."),
 			}
 			if not confirmed then
 				return
@@ -219,9 +225,9 @@ function M:spot(job)
 	end
 
 	local rows = {
-		ui.Row({ "Trash" }):style(ui.Style():fg("green")),
-		ui.Row { "  Original:", ui.Text(ent.original and tostring(ent.original) or "-"):wrap(ui.Wrap.YES) },
-		ui.Row { "  Backing:", ui.Text(tostring(ent.backing)):wrap(ui.Wrap.YES) },
+		ui.Row({ "Корзина" }):style(ui.Style():fg("green")),
+		ui.Row { "  Исходный путь:", ui.Text(ent.original and tostring(ent.original) or "-"):wrap(ui.Wrap.YES) },
+		ui.Row { "  Фактический путь:", ui.Text(tostring(ent.backing)):wrap(ui.Wrap.YES) },
 		ui.Row {},
 	}
 
@@ -258,22 +264,22 @@ function M:spot_base(job)
 	fetchers = #fetchers ~= 0 and fetchers or { "-" }
 
 	for _, v in pairs(rt.plugin.preloaders:match(proxy)) do
-		preloaders[#preloaders + 1] = string.format("%s (via trash)", v.name)
+		preloaders[#preloaders + 1] = string.format("%s (через корзину)", v.name)
 	end
 	preloaders = #preloaders ~= 0 and preloaders or { "-" }
 
 	return {
-		ui.Row({ "Base" }):style(ui.Style():fg("green")),
-		ui.Row { "  Created:", cha.btime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.btime)) or "-" },
-		ui.Row { "  Modified:", cha.mtime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.mtime)) or "-" },
-		ui.Row { "  Mimetype:", job.mime },
+		ui.Row({ "Основное" }):style(ui.Style():fg("green")),
+		ui.Row { "  Создан:", cha.btime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.btime)) or "-" },
+		ui.Row { "  Изменён:", cha.mtime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.mtime)) or "-" },
+		ui.Row { "  Тип MIME:", job.mime },
 		ui.Row {},
 
-		ui.Row({ "Plugins" }):style(ui.Style():fg("green")),
-		ui.Row { "  Spotter:", spotter and spotter.name or "-" },
-		ui.Row { "  Previewer:", previewer and string.format("%s (via trash)", previewer.name) or "-" },
-		ui.Row({ "  Fetchers:", fetchers }):height(#fetchers),
-		ui.Row({ "  Preloaders:", preloaders }):height(#preloaders),
+		ui.Row({ "Плагины" }):style(ui.Style():fg("green")),
+		ui.Row { "  Сборщик сведений:", spotter and spotter.name or "-" },
+		ui.Row { "  Предпросмотрщик:", previewer and string.format("%s (через корзину)", previewer.name) or "-" },
+		ui.Row({ "  Загрузчики:", fetchers }):height(#fetchers),
+		ui.Row({ "  Предзагрузчики:", preloaders }):height(#preloaders),
 	}
 end
 
@@ -326,7 +332,7 @@ function M:provide(job)
 		end
 	end
 
-	return false, Err("Unsupported trash operation: %s", op)
+	return false, Err("Неподдерживаемая операция с корзиной: %s", op)
 end
 
 return M

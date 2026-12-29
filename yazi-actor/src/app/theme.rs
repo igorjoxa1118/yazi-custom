@@ -21,7 +21,7 @@ impl Actor for Theme {
 	fn act(cx: &mut Ctx, _: Self::Form) -> Result<Data> {
 		match build_flavor(EMULATOR.light().unwrap_or_default()) {
 			Ok(theme) => THEME.overlay(theme),
-			Err(e) => succ!(NotifyProxy::push_error("Theme load failed", format!("{e:#}"))),
+			Err(e) => succ!(NotifyProxy::push_error("Не удалось загрузить тему", format!("{e:#}"))),
 		};
 
 		yazi_plugin::theme::reset()?;

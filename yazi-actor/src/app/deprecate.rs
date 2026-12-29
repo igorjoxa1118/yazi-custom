@@ -15,7 +15,7 @@ impl Actor for Deprecate {
 
 	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
 		act!(notify:push, cx, MessageOpt {
-			title:   "Deprecated API".to_owned(),
+			title:   "Устаревший API".to_owned(),
 			content: form.content.into_owned(),
 			level:   MessageLevel::Warn,
 			timeout: std::time::Duration::from_secs(20),

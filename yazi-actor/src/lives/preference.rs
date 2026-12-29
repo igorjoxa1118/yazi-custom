@@ -23,12 +23,12 @@ impl Preference {
 
 impl UserData for Preference {
 	fn add_fields<F: UserDataFields<Self>>(fields: &mut F) {
-		// Display
+		// Отображение
 		fields.add_cached_field("name", |lua, me| lua.create_string(&me.name));
 		fields.add_cached_field("linemode", |lua, me| lua.create_string(&*me.linemode));
 		fields.add_field_method_get("show_hidden", |_, me| Ok(me.show_hidden));
 
-		// Sorting
+		// Сортировка
 		fields.add_cached_field("sort_by", |_, me| Ok(me.sort_by.into_str()));
 		fields.add_field_method_get("sort_sensitive", |_, me| Ok(me.sort_sensitive));
 		fields.add_field_method_get("sort_reverse", |_, me| Ok(me.sort_reverse));

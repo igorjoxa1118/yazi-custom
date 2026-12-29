@@ -1,389 +1,389 @@
-# A TOML linter such as Tombi can use this schema to validate your config.
-# If you encounter any problems, please file an issue at https://github.com/yazi-rs/schemas.
+# Для проверки конфигурации TOML можно использовать валидатор Tombi.
+# Если возникнут проблемы, сообщите о них в репозитории схем: https://github.com/yazi-rs/schemas.
 
 #:schema https://yazi-rs.github.io/schemas/keymap.json
 
 [mgr]
 
 keymap = [
-	{ on = "<Esc>", run = "escape",             desc = "Exit visual mode, clear selection, or cancel search" },
-	{ on = "<C-[>", run = "escape",             desc = "Exit visual mode, clear selection, or cancel search" },
-	{ on = "q",     run = "quit",               desc = "Quit the process" },
-	{ on = "Q",     run = "quit --no-cwd-file", desc = "Quit without outputting cwd-file" },
-	{ on = "<C-c>", run = "close",              desc = "Close the current tab, or quit if it's last" },
-	{ on = "<C-z>", run = "suspend",            desc = "Suspend the process" },
+	{ on = "<Esc>", run = "escape",             desc = "Выйти из визуального режима, снять выделение или отменить поиск" },
+	{ on = "<C-[>", run = "escape",             desc = "Выйти из визуального режима, снять выделение или отменить поиск" },
+	{ on = "q",     run = "quit",               desc = "Завершить работу Yazi" },
+	{ on = "Q",     run = "quit --no-cwd-file", desc = "Завершить работу без сохранения текущего каталога" },
+	{ on = "<C-c>", run = "close",              desc = "Закрыть текущую вкладку или выйти, если она последняя" },
+	{ on = "<C-z>", run = "suspend",            desc = "Приостановить работу Yazi" },
 
-	# Hop around
-	{ on = "k",      run = "arrow prev", desc = "Previous file" },
-	{ on = "j",      run = "arrow next", desc = "Next file" },
-	{ on = "<Up>",   run = "arrow prev", desc = "Previous file" },
-	{ on = "<Down>", run = "arrow next", desc = "Next file" },
+	# Перемещение по списку
+	{ on = "k",      run = "arrow prev", desc = "Предыдущий файл" },
+	{ on = "j",      run = "arrow next", desc = "Следующий файл" },
+	{ on = "<Up>",   run = "arrow prev", desc = "Предыдущий файл" },
+	{ on = "<Down>", run = "arrow next", desc = "Следующий файл" },
 
-	{ on = [ "g", "g" ], run = "arrow top", desc = "Go to top" },
-	{ on = "G",          run = "arrow bot", desc = "Go to bottom" },
-	{ on = "<Home>",     run = "arrow top", desc = "Go to top" },
-	{ on = "<End>",      run = "arrow bot", desc = "Go to bottom" },
+	{ on = [ "g", "g" ], run = "arrow top", desc = "Перейти в начало списка" },
+	{ on = "G",          run = "arrow bot", desc = "Перейти в конец списка" },
+	{ on = "<Home>",     run = "arrow top", desc = "Перейти в начало списка" },
+	{ on = "<End>",      run = "arrow bot", desc = "Перейти в конец списка" },
 
-	{ on = "<C-u>", run = "arrow -50%",  desc = "Move cursor up half page" },
-	{ on = "<C-d>", run = "arrow 50%",   desc = "Move cursor down half page" },
-	{ on = "<C-b>", run = "arrow -100%", desc = "Move cursor up one page" },
-	{ on = "<C-f>", run = "arrow 100%",  desc = "Move cursor down one page" },
+	{ on = "<C-u>", run = "arrow -50%",  desc = "Переместить курсор вверх на полстраницы" },
+	{ on = "<C-d>", run = "arrow 50%",   desc = "Переместить курсор вниз на полстраницы" },
+	{ on = "<C-b>", run = "arrow -100%", desc = "Переместить курсор вверх на страницу" },
+	{ on = "<C-f>", run = "arrow 100%",  desc = "Переместить курсор вниз на страницу" },
 
-	{ on = "<S-PageUp>",   run = "arrow -50%",  desc = "Move cursor up half page" },
-	{ on = "<S-PageDown>", run = "arrow 50%",   desc = "Move cursor down half page" },
-	{ on = "<PageUp>",     run = "arrow -100%", desc = "Move cursor up one page" },
-	{ on = "<PageDown>",   run = "arrow 100%",  desc = "Move cursor down one page" },
+	{ on = "<S-PageUp>",   run = "arrow -50%",  desc = "Переместить курсор вверх на полстраницы" },
+	{ on = "<S-PageDown>", run = "arrow 50%",   desc = "Переместить курсор вниз на полстраницы" },
+	{ on = "<PageUp>",     run = "arrow -100%", desc = "Переместить курсор вверх на страницу" },
+	{ on = "<PageDown>",   run = "arrow 100%",  desc = "Переместить курсор вниз на страницу" },
 
-	# Navigation
-	{ on = "h", run = "leave", desc = "Back to the parent directory" },
-	{ on = "l", run = "enter", desc = "Enter the child directory" },
+	# Навигация
+	{ on = "h", run = "leave", desc = "Вернуться в родительский каталог" },
+	{ on = "l", run = "enter", desc = "Открыть вложенный каталог" },
 
-	{ on = "<Left>",  run = "leave", desc = "Back to the parent directory" },
-	{ on = "<Right>", run = "enter", desc = "Enter the child directory" },
+	{ on = "<Left>",  run = "leave", desc = "Вернуться в родительский каталог" },
+	{ on = "<Right>", run = "enter", desc = "Открыть вложенный каталог" },
 
-	{ on = "H", run = "back",    desc = "Back to previous directory" },
-	{ on = "L", run = "forward", desc = "Forward to next directory" },
+	{ on = "H", run = "back",    desc = "Перейти в предыдущий каталог" },
+	{ on = "L", run = "forward", desc = "Перейти в следующий каталог" },
 
-	# Toggle
-	{ on = "<Space>", run = [ "toggle", "arrow 1" ], desc = "Toggle the current selection state" },
-	{ on = "<C-a>",   run = "toggle_all --state=on", desc = "Select all files" },
-	{ on = "<C-r>",   run = "toggle_all",            desc = "Invert selection of all files" },
+	# Переключение выделения
+	{ on = "<Space>", run = [ "toggle", "arrow 1" ], desc = "Изменить состояние выделения текущего файла" },
+	{ on = "<C-a>",   run = "toggle_all --state=on", desc = "Выделить все файлы" },
+	{ on = "<C-r>",   run = "toggle_all",            desc = "Инвертировать выделение всех файлов" },
 
-	# Visual mode
-	{ on = "v", run = "visual_mode",         desc = "Enter visual mode (selection mode)" },
-	{ on = "V", run = "visual_mode --unset", desc = "Enter visual mode (unset mode)" },
+	# Режим выделения
+	{ on = "v", run = "visual_mode",         desc = "Включить визуальный режим (режим выделения)" },
+	{ on = "V", run = "visual_mode --unset", desc = "Включить визуальный режим без выделения" },
 
-	# Seeking
-	{ on = "K", run = "seek -5", desc = "Seek up 5 units in the preview" },
-	{ on = "J", run = "seek 5",  desc = "Seek down 5 units in the preview" },
+	# Прокрутка предпросмотра
+	{ on = "K", run = "seek -5", desc = "Прокрутить предпросмотр вверх на 5 единиц" },
+	{ on = "J", run = "seek 5",  desc = "Прокрутить предпросмотр вниз на 5 единиц" },
 
-	# Spotting
-	{ on = "<Tab>", run = "spot", desc = "Spot hovered file" },
+	# Просмотр сведений о файле
+	{ on = "<Tab>", run = "spot", desc = "Показать подробную информацию о текущем файле" },
 
-	# Operation
-	{ on = "o",         run = "open",                        desc = "Open selected files" },
-	{ on = "O",         run = "open --interactive",          desc = "Open selected files interactively" },
-	{ on = "<Enter>",   run = "open",                        desc = "Open selected files" },
-	{ on = "<S-Enter>", run = "open --interactive",          desc = "Open selected files interactively" },
-	{ on = "y",         run = "yank",                        desc = "Yank selected files (copy)" },
-	{ on = "x",         run = "yank --cut",                  desc = "Yank selected files (cut)" },
-	{ on = "p",         run = "paste",                       desc = "Paste yanked files" },
-	{ on = "P",         run = "paste --force",               desc = "Paste yanked files (overwrite if the destination exists)" },
-	{ on = "-",         run = "link",                        desc = "Symlink the absolute path of yanked files" },
-	{ on = "_",         run = "link --relative",             desc = "Symlink the relative path of yanked files" },
-	{ on = "<C-->",     run = "hardlink",                    desc = "Hardlink yanked files" },
-	{ on = "Y",         run = "unyank",                      desc = "Cancel the yank status" },
-	{ on = "X",         run = "unyank",                      desc = "Cancel the yank status" },
-	{ on = "d",         run = "remove",                      desc = "Trash selected files" },
-	{ on = "D",         run = "remove --permanently",        desc = "Permanently delete selected files" },
-	{ on = "a",         run = "create",                      desc = "Create a file (ends with / for directories)" },
-	{ on = "A",         run = "bulk_create",                 desc = "Bulk create files" },
-	{ on = "r",         run = "rename --cursor=before_ext",  desc = "Rename selected file(s)" },
-	{ on = ";",         run = "shell --interactive",         desc = "Run a shell command" },
-	{ on = ":",         run = "shell --block --interactive", desc = "Run a shell command (block until finishes)" },
-	{ on = ".",         run = "hidden toggle",               desc = "Toggle the visibility of hidden files" },
-	{ on = "s",         run = "search --via=fd",             desc = "Search files by name via fd" },
-	{ on = "S",         run = "search --via=rg",             desc = "Search files by content via ripgrep" },
-	{ on = "<C-s>",     run = "escape --search",             desc = "Cancel the ongoing search" },
-	{ on = "z",         run = "plugin fzf",                  desc = "Jump to a file/directory via fzf" },
-	{ on = "Z",         run = "plugin zoxide",               desc = "Jump to a directory via zoxide" },
+	# Действия с файлами
+	{ on = "o",         run = "open",                        desc = "Открыть выбранные файлы" },
+	{ on = "O",         run = "open --interactive",          desc = "Открыть выбранные файлы в интерактивном режиме" },
+	{ on = "<Enter>",   run = "open",                        desc = "Открыть выбранные файлы" },
+	{ on = "<S-Enter>", run = "open --interactive",          desc = "Открыть выбранные файлы в интерактивном режиме" },
+	{ on = "y",         run = "yank",                        desc = "Скопировать выбранные файлы" },
+	{ on = "x",         run = "yank --cut",                  desc = "Вырезать выбранные файлы" },
+	{ on = "p",         run = "paste",                       desc = "Вставить скопированные или вырезанные файлы" },
+	{ on = "P",         run = "paste --force",               desc = "Вставить скопированные или вырезанные файлы (заменить существующие)" },
+	{ on = "-",         run = "link",                        desc = "Создать символические ссылки с абсолютными путями" },
+	{ on = "_",         run = "link --relative",             desc = "Создать символические ссылки с относительными путями" },
+	{ on = "<C-->",     run = "hardlink",                    desc = "Создать жёсткие ссылки на выбранные файлы" },
+	{ on = "Y",         run = "unyank",                      desc = "Сбросить состояние копирования или вырезания" },
+	{ on = "X",         run = "unyank",                      desc = "Сбросить состояние копирования или вырезания" },
+	{ on = "d",         run = "remove",                      desc = "Переместить выбранные файлы в корзину" },
+	{ on = "D",         run = "remove --permanently",        desc = "Безвозвратно удалить выбранные файлы" },
+	{ on = "a",         run = "create",                      desc = "Создать файл (добавьте / в конце для создания каталога)" },
+	{ on = "A",         run = "bulk_create",                 desc = "Создать несколько файлов одновременно" },
+	{ on = "r",         run = "rename --cursor=before_ext",  desc = "Переименовать выбранные файлы" },
+	{ on = ";",         run = "shell --interactive",         desc = "Выполнить команду оболочки" },
+	{ on = ":",         run = "shell --block --interactive", desc = "Выполнить команду оболочки и дождаться завершения" },
+	{ on = ".",         run = "hidden toggle",               desc = "Показать или скрыть скрытые файлы" },
+	{ on = "s",         run = "search --via=fd",             desc = "Найти файлы по имени с помощью fd" },
+	{ on = "S",         run = "search --via=rg",             desc = "Найти файлы по содержимому с помощью ripgrep" },
+	{ on = "<C-s>",     run = "escape --search",             desc = "Отменить текущий поиск" },
+	{ on = "z",         run = "plugin fzf",                  desc = "Перейти к файлу или каталогу с помощью fzf" },
+	{ on = "Z",         run = "plugin zoxide",               desc = "Перейти к каталогу с помощью zoxide" },
 
-	# Linemode
-	{ on = [ "m", "s" ], run = "linemode size",        desc = "Linemode: size" },
-	{ on = [ "m", "p" ], run = "linemode permissions", desc = "Linemode: permissions" },
-	{ on = [ "m", "b" ], run = "linemode btime",       desc = "Linemode: btime" },
-	{ on = [ "m", "m" ], run = "linemode mtime",       desc = "Linemode: mtime" },
-	{ on = [ "m", "o" ], run = "linemode owner",       desc = "Linemode: owner" },
-	{ on = [ "m", "n" ], run = "linemode none",        desc = "Linemode: none" },
+	# Режим отображения
+	{ on = [ "m", "s" ], run = "linemode size",        desc = "Режим отображения: размер" },
+	{ on = [ "m", "p" ], run = "linemode permissions", desc = "Режим отображения: права доступа" },
+	{ on = [ "m", "b" ], run = "linemode btime",       desc = "Режим отображения: время создания" },
+	{ on = [ "m", "m" ], run = "linemode mtime",       desc = "Режим отображения: время изменения" },
+	{ on = [ "m", "o" ], run = "linemode owner",       desc = "Режим отображения: владелец" },
+	{ on = [ "m", "n" ], run = "linemode none",        desc = "Режим отображения: без дополнительной информации" },
 
-	# Copy
-	{ on = [ "c", "c" ], run = "copy path",             desc = "Copy file path" },
-	{ on = [ "c", "C" ], run = "copy url",              desc = "Copy file URL" },
-	{ on = [ "c", "d" ], run = "copy dirpath",          desc = "Copy directory path" },
-	{ on = [ "c", "D" ], run = "copy dirurl",           desc = "Copy directory URL" },
-	{ on = [ "c", "f" ], run = "copy filename",         desc = "Copy filename" },
-	{ on = [ "c", "n" ], run = "copy name_without_ext", desc = "Copy filename without extension" },
+	# Копирование
+	{ on = [ "c", "c" ], run = "copy path",             desc = "Скопировать путь к файлу" },
+	{ on = [ "c", "C" ], run = "copy url",              desc = "Скопировать URL файла" },
+	{ on = [ "c", "d" ], run = "copy dirpath",          desc = "Скопировать путь к каталогу" },
+	{ on = [ "c", "D" ], run = "copy dirurl",           desc = "Скопировать URL каталога" },
+	{ on = [ "c", "f" ], run = "copy filename",         desc = "Скопировать имя файла" },
+	{ on = [ "c", "n" ], run = "copy name_without_ext", desc = "Скопировать имя файла без расширения" },
 
-	# Filter
-	{ on = "f", run = "filter --smart", desc = "Filter files" },
+	# Фильтрация
+	{ on = "f", run = "filter --smart", desc = "Фильтровать файлы" },
 
-	# Find
-	{ on = "/", run = "find --smart",            desc = "Find next file" },
-	{ on = "?", run = "find --previous --smart", desc = "Find previous file" },
-	{ on = "n", run = "find_arrow",              desc = "Next found" },
-	{ on = "N", run = "find_arrow --previous",   desc = "Previous found" },
+	# Поиск совпадений
+	{ on = "/", run = "find --smart",            desc = "Найти следующий файл" },
+	{ on = "?", run = "find --previous --smart", desc = "Найти предыдущий файл" },
+	{ on = "n", run = "find_arrow",              desc = "Следующее совпадение" },
+	{ on = "N", run = "find_arrow --previous",   desc = "Предыдущее совпадение" },
 
-	# Sorting
-	{ on = [ ",", "m" ], run = [ "sort mtime --reverse=no", "linemode mtime" ],  desc = "Sort by modified time" },
-	{ on = [ ",", "M" ], run = [ "sort mtime --reverse=yes", "linemode mtime" ], desc = "Sort by modified time (reverse)" },
-	{ on = [ ",", "b" ], run = [ "sort btime --reverse=no", "linemode btime" ],  desc = "Sort by birth time" },
-	{ on = [ ",", "B" ], run = [ "sort btime --reverse=yes", "linemode btime" ], desc = "Sort by birth time (reverse)" },
-	{ on = [ ",", "e" ], run = "sort extension --reverse=no",                    desc = "Sort by extension" },
-	{ on = [ ",", "E" ], run = "sort extension --reverse=yes",                   desc = "Sort by extension (reverse)" },
-	{ on = [ ",", "a" ], run = "sort alphabetical --reverse=no",                 desc = "Sort alphabetically" },
-	{ on = [ ",", "A" ], run = "sort alphabetical --reverse=yes",                desc = "Sort alphabetically (reverse)" },
-	{ on = [ ",", "n" ], run = "sort natural --reverse=no",                      desc = "Sort naturally" },
-	{ on = [ ",", "N" ], run = "sort natural --reverse=yes",                     desc = "Sort naturally (reverse)" },
-	{ on = [ ",", "s" ], run = [ "sort size --reverse=no", "linemode size" ],    desc = "Sort by size" },
-	{ on = [ ",", "S" ], run = [ "sort size --reverse=yes", "linemode size" ],   desc = "Sort by size (reverse)" },
-	{ on = [ ",", "r" ], run = "sort random --reverse=no",                       desc = "Sort randomly" },
+	# Сортировка
+	{ on = [ ",", "m" ], run = [ "sort mtime --reverse=no", "linemode mtime" ],  desc = "Сортировать по времени изменения" },
+	{ on = [ ",", "M" ], run = [ "sort mtime --reverse=yes", "linemode mtime" ], desc = "Сортировать по времени изменения в обратном порядке" },
+	{ on = [ ",", "b" ], run = [ "sort btime --reverse=no", "linemode btime" ],  desc = "Сортировать по времени создания" },
+	{ on = [ ",", "B" ], run = [ "sort btime --reverse=yes", "linemode btime" ], desc = "Сортировать по времени создания в обратном порядке" },
+	{ on = [ ",", "e" ], run = "sort extension --reverse=no",                    desc = "Сортировать по расширению" },
+	{ on = [ ",", "E" ], run = "sort extension --reverse=yes",                   desc = "Сортировать по расширению в обратном порядке" },
+	{ on = [ ",", "a" ], run = "sort alphabetical --reverse=no",                 desc = "Сортировать по алфавиту" },
+	{ on = [ ",", "A" ], run = "sort alphabetical --reverse=yes",                desc = "Сортировать по алфавиту в обратном порядке" },
+	{ on = [ ",", "n" ], run = "sort natural --reverse=no",                      desc = "Сортировать естественным образом" },
+	{ on = [ ",", "N" ], run = "sort natural --reverse=yes",                     desc = "Сортировать естественным образом в обратном порядке" },
+	{ on = [ ",", "s" ], run = [ "sort size --reverse=no", "linemode size" ],    desc = "Сортировать по размеру" },
+	{ on = [ ",", "S" ], run = [ "sort size --reverse=yes", "linemode size" ],   desc = "Сортировать по размеру в обратном порядке" },
+	{ on = [ ",", "r" ], run = "sort random --reverse=no",                       desc = "Сортировать в случайном порядке" },
 
-	# Goto
-	{ on = [ "g", "h" ],       run = "cd ~",             desc = "Go home" },
-	{ on = [ "g", "c" ],       run = "cd ~/.config",     desc = "Go to ~/.config" },
-	{ on = [ "g", "d" ],       run = "cd ~/Downloads",   desc = "Go to ~/Downloads" },
-	{ on = [ "g", "t" ],       run = "plugin trash",     desc = "Go to trash bin" },
-	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "Jump interactively" },
-	{ on = [ "g", "f" ],       run = "follow",           desc = "Follow hovered symlink" },
+	# Переход
+	{ on = [ "g", "h" ],       run = "cd ~",             desc = "Перейти в домашний каталог" },
+	{ on = [ "g", "c" ],       run = "cd ~/.config",     desc = "Перейти в ~/.config" },
+	{ on = [ "g", "d" ],       run = "cd ~/Downloads",   desc = "Перейти в ~/Downloads" },
+	{ on = [ "g", "t" ],       run = "plugin trash",     desc = "Открыть корзину" },
+	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "Выбрать каталог для перехода" },
+	{ on = [ "g", "f" ],       run = "follow",           desc = "Перейти по символической ссылке" },
 
-	# Tabs
-	{ on = [ "t", "t" ], run = "tab_create --current",     desc = "Create a new tab in CWD" },
-	{ on = [ "t", "r" ], run = "tab_rename --interactive", desc = "Rename current tab" },
+	# Вкладки
+	{ on = [ "t", "t" ], run = "tab_create --current",     desc = "Создать вкладку в текущем каталоге" },
+	{ on = [ "t", "r" ], run = "tab_rename --interactive", desc = "Переименовать текущую вкладку" },
 
-	{ on = "1", run = "tab_switch 0", desc = "Switch to first tab" },
-	{ on = "2", run = "tab_switch 1", desc = "Switch to second tab" },
-	{ on = "3", run = "tab_switch 2", desc = "Switch to third tab" },
-	{ on = "4", run = "tab_switch 3", desc = "Switch to fourth tab" },
-	{ on = "5", run = "tab_switch 4", desc = "Switch to fifth tab" },
-	{ on = "6", run = "tab_switch 5", desc = "Switch to sixth tab" },
-	{ on = "7", run = "tab_switch 6", desc = "Switch to seventh tab" },
-	{ on = "8", run = "tab_switch 7", desc = "Switch to eighth tab" },
-	{ on = "9", run = "tab_switch 8", desc = "Switch to ninth tab" },
+	{ on = "1", run = "tab_switch 0", desc = "Переключиться на первую вкладку" },
+	{ on = "2", run = "tab_switch 1", desc = "Переключиться на вторую вкладку" },
+	{ on = "3", run = "tab_switch 2", desc = "Переключиться на третью вкладку" },
+	{ on = "4", run = "tab_switch 3", desc = "Переключиться на четвёртую вкладку" },
+	{ on = "5", run = "tab_switch 4", desc = "Переключиться на пятую вкладку" },
+	{ on = "6", run = "tab_switch 5", desc = "Переключиться на шестую вкладку" },
+	{ on = "7", run = "tab_switch 6", desc = "Переключиться на седьмую вкладку" },
+	{ on = "8", run = "tab_switch 7", desc = "Переключиться на восьмую вкладку" },
+	{ on = "9", run = "tab_switch 8", desc = "Переключиться на девятую вкладку" },
 
-	{ on = "[", run = "tab_switch -1 --relative", desc = "Switch to previous tab" },
-	{ on = "]", run = "tab_switch 1 --relative",  desc = "Switch to next tab" },
+	{ on = "[", run = "tab_switch -1 --relative", desc = "Переключиться на предыдущую вкладку" },
+	{ on = "]", run = "tab_switch 1 --relative",  desc = "Переключиться на следующую вкладку" },
 
-	{ on = "{", run = "tab_swap -1", desc = "Swap current tab with previous tab" },
-	{ on = "}", run = "tab_swap 1",  desc = "Swap current tab with next tab" },
+	{ on = "{", run = "tab_swap -1", desc = "Поменять текущую вкладку местами с предыдущей" },
+	{ on = "}", run = "tab_swap 1",  desc = "Поменять текущую вкладку местами со следующей" },
 
-	# Tasks
-	{ on = "w", run = "tasks:show", desc = "Show task manager" },
+	# Задачи
+	{ on = "w", run = "tasks:show", desc = "Открыть диспетчер задач" },
 
-	# Help
-	{ on = "~",    run = "help", desc = "Open help" },
-	{ on = "<F1>", run = "help", desc = "Open help" },
+	# Справка
+	{ on = "~",    run = "help", desc = "Открыть справку" },
+	{ on = "<F1>", run = "help", desc = "Открыть справку" },
 ]
 
 [tasks]
 
 keymap = [
-	{ on = "<Esc>", run = "close", desc = "Close task manager" },
-	{ on = "<C-[>", run = "close", desc = "Close task manager" },
-	{ on = "<C-c>", run = "close", desc = "Close task manager" },
-	{ on = "w",     run = "close", desc = "Close task manager" },
+	{ on = "<Esc>", run = "close", desc = "Закрыть диспетчер задач" },
+	{ on = "<C-[>", run = "close", desc = "Закрыть диспетчер задач" },
+	{ on = "<C-c>", run = "close", desc = "Закрыть диспетчер задач" },
+	{ on = "w",     run = "close", desc = "Закрыть диспетчер задач" },
 
-	{ on = "k", run = "arrow prev", desc = "Previous task" },
-	{ on = "j", run = "arrow next", desc = "Next task" },
+	{ on = "k", run = "arrow prev", desc = "Предыдущая задача" },
+	{ on = "j", run = "arrow next", desc = "Следующая задача" },
 
-	{ on = "<Up>",   run = "arrow prev", desc = "Previous task" },
-	{ on = "<Down>", run = "arrow next", desc = "Next task" },
+	{ on = "<Up>",   run = "arrow prev", desc = "Предыдущая задача" },
+	{ on = "<Down>", run = "arrow next", desc = "Следующая задача" },
 
-	{ on = "<Enter>", run = "inspect", desc = "Inspect the task" },
-	{ on = "x",       run = "cancel",  desc = "Cancel the task" },
+	{ on = "<Enter>", run = "inspect", desc = "Просмотреть сведения о задаче" },
+	{ on = "x",       run = "cancel",  desc = "Отменить задачу" },
 
-	# Help
-	{ on = "~",    run = "help", desc = "Open help" },
-	{ on = "<F1>", run = "help", desc = "Open help" },
+	# Справка
+	{ on = "~",    run = "help", desc = "Открыть справку" },
+	{ on = "<F1>", run = "help", desc = "Открыть справку" },
 ]
 
 [spot]
 
 keymap = [
-	{ on = "<Esc>", run = "close", desc = "Close the spot" },
-	{ on = "<C-[>", run = "close", desc = "Close the spot" },
-	{ on = "<C-c>", run = "close", desc = "Close the spot" },
-	{ on = "<Tab>", run = "close", desc = "Close the spot" },
+	{ on = "<Esc>", run = "close", desc = "Закрыть окно сведений" },
+	{ on = "<C-[>", run = "close", desc = "Закрыть окно сведений" },
+	{ on = "<C-c>", run = "close", desc = "Закрыть окно сведений" },
+	{ on = "<Tab>", run = "close", desc = "Закрыть окно сведений" },
 
-	{ on = "k", run = "arrow prev", desc = "Previous line" },
-	{ on = "j", run = "arrow next", desc = "Next line" },
-	{ on = "h", run = "swipe prev", desc = "Swipe to previous file" },
-	{ on = "l", run = "swipe next", desc = "Swipe to next file" },
+	{ on = "k", run = "arrow prev", desc = "Предыдущая строка" },
+	{ on = "j", run = "arrow next", desc = "Следующая строка" },
+	{ on = "h", run = "swipe prev", desc = "Перейти к предыдущему файлу" },
+	{ on = "l", run = "swipe next", desc = "Перейти к следующему файлу" },
 
-	{ on = "<Up>",    run = "arrow prev", desc = "Previous line" },
-	{ on = "<Down>",  run = "arrow next", desc = "Next line" },
-	{ on = "<Left>",  run = "swipe prev", desc = "Swipe to previous file" },
-	{ on = "<Right>", run = "swipe next", desc = "Swipe to next file" },
+	{ on = "<Up>",    run = "arrow prev", desc = "Предыдущая строка" },
+	{ on = "<Down>",  run = "arrow next", desc = "Следующая строка" },
+	{ on = "<Left>",  run = "swipe prev", desc = "Перейти к предыдущему файлу" },
+	{ on = "<Right>", run = "swipe next", desc = "Перейти к следующему файлу" },
 
-	# Copy
-	{ on = [ "c", "c" ], run = "copy cell", desc = "Copy selected cell" },
+	# Копирование
+	{ on = [ "c", "c" ], run = "copy cell", desc = "Скопировать выбранную ячейку" },
 
-	# Help
-	{ on = "~",    run = "help", desc = "Open help" },
-	{ on = "<F1>", run = "help", desc = "Open help" },
+	# Справка
+	{ on = "~",    run = "help", desc = "Открыть справку" },
+	{ on = "<F1>", run = "help", desc = "Открыть справку" },
 ]
 
 [pick]
 
 keymap = [
-	{ on = "<Esc>",   run = "close",          desc = "Cancel pick" },
-	{ on = "<C-[>",   run = "close",          desc = "Cancel pick" },
-	{ on = "<C-c>",   run = "close",          desc = "Cancel pick" },
-	{ on = "<Enter>", run = "close --submit", desc = "Submit the pick" },
+	{ on = "<Esc>",   run = "close",          desc = "Отменить выбор" },
+	{ on = "<C-[>",   run = "close",          desc = "Отменить выбор" },
+	{ on = "<C-c>",   run = "close",          desc = "Отменить выбор" },
+	{ on = "<Enter>", run = "close --submit", desc = "Подтвердить выбор" },
 
-	{ on = "k", run = "arrow prev", desc = "Previous option" },
-	{ on = "j", run = "arrow next", desc = "Next option" },
+	{ on = "k", run = "arrow prev", desc = "Предыдущий вариант" },
+	{ on = "j", run = "arrow next", desc = "Следующий вариант" },
 
-	{ on = "<Up>",   run = "arrow prev", desc = "Previous option" },
-	{ on = "<Down>", run = "arrow next", desc = "Next option" },
+	{ on = "<Up>",   run = "arrow prev", desc = "Предыдущий вариант" },
+	{ on = "<Down>", run = "arrow next", desc = "Следующий вариант" },
 
-	# Help
-	{ on = "~",    run = "help", desc = "Open help" },
-	{ on = "<F1>", run = "help", desc = "Open help" },
+	# Справка
+	{ on = "~",    run = "help", desc = "Открыть справку" },
+	{ on = "<F1>", run = "help", desc = "Открыть справку" },
 ]
 
 [input]
 
 keymap = [
-	{ on = "<C-c>",   run = "close",          desc = "Cancel input" },
-	{ on = "<Enter>", run = "close --submit", desc = "Submit input" },
-	{ on = "<Esc>",   run = "escape",         desc = "Back to normal mode, or cancel input" },
-	{ on = "<C-[>",   run = "escape",         desc = "Back to normal mode, or cancel input" },
+	{ on = "<C-c>",   run = "close",          desc = "Отменить ввод" },
+	{ on = "<Enter>", run = "close --submit", desc = "Подтвердить ввод" },
+	{ on = "<Esc>",   run = "escape",         desc = "Вернуться в обычный режим или отменить ввод" },
+	{ on = "<C-[>",   run = "escape",         desc = "Вернуться в обычный режим или отменить ввод" },
 
-	# Mode
-	{ on = "i", run = "insert",                          desc = "Enter insert mode" },
-	{ on = "I", run = [ "move first-char", "insert" ],   desc = "Move to the BOL, and enter insert mode" },
-	{ on = "a", run = "insert --append",                 desc = "Enter append mode" },
-	{ on = "A", run = [ "move eol", "insert --append" ], desc = "Move to the EOL, and enter append mode" },
-	{ on = "v", run = "visual",                          desc = "Enter visual mode" },
-	{ on = "r", run = "replace",                         desc = "Replace a single character" },
+	# Режимы ввода
+	{ on = "i", run = "insert",                          desc = "Включить режим вставки" },
+	{ on = "I", run = [ "move first-char", "insert" ],   desc = "Перейти в начало строки и включить режим вставки" },
+	{ on = "a", run = "insert --append",                 desc = "Включить режим добавления" },
+	{ on = "A", run = [ "move eol", "insert --append" ], desc = "Перейти в конец строки и включить режим добавления" },
+	{ on = "v", run = "visual",                          desc = "Включить режим выделения" },
+	{ on = "r", run = "replace",                         desc = "Заменить один символ" },
 
-	# Selection
-	{ on = "V",     run = [ "move bol", "visual", "move eol" ], desc = "Select from BOL to EOL" },
-	{ on = "<C-A>", run = [ "move eol", "visual", "move bol" ], desc = "Select from EOL to BOL" },
-	{ on = "<C-E>", run = [ "move bol", "visual", "move eol" ], desc = "Select from BOL to EOL" },
+	# Выделение текста
+	{ on = "V",     run = [ "move bol", "visual", "move eol" ], desc = "Выделить от начала до конца строки" },
+	{ on = "<C-A>", run = [ "move eol", "visual", "move bol" ], desc = "Выделить от конца до начала строки" },
+	{ on = "<C-E>", run = [ "move bol", "visual", "move eol" ], desc = "Выделить от начала до конца строки" },
 
-	# Character-wise movement
-	{ on = "h",       run = "move -1", desc = "Move back a character" },
-	{ on = "l",       run = "move 1",  desc = "Move forward a character" },
-	{ on = "<Left>",  run = "move -1", desc = "Move back a character" },
-	{ on = "<Right>", run = "move 1",  desc = "Move forward a character" },
-	{ on = "<C-b>",   run = "move -1", desc = "Move back a character" },
-	{ on = "<C-f>",   run = "move 1",  desc = "Move forward a character" },
+	# Перемещение по символам
+	{ on = "h",       run = "move -1", desc = "Переместить курсор на один символ назад" },
+	{ on = "l",       run = "move 1",  desc = "Переместить курсор на один символ вперёд" },
+	{ on = "<Left>",  run = "move -1", desc = "Переместить курсор на один символ назад" },
+	{ on = "<Right>", run = "move 1",  desc = "Переместить курсор на один символ вперёд" },
+	{ on = "<C-b>",   run = "move -1", desc = "Переместить курсор на один символ назад" },
+	{ on = "<C-f>",   run = "move 1",  desc = "Переместить курсор на один символ вперёд" },
 
-	# Word-wise movement
-	{ on = "b",         run = "backward",                   desc = "Move back to the start of the current or previous word" },
-	{ on = "B",         run = "backward wide",              desc = "Move back to the start of the current or previous WORD" },
-	{ on = "w",         run = "forward",                    desc = "Move forward to the start of the next word" },
-	{ on = "W",         run = "forward wide",               desc = "Move forward to the start of the next WORD" },
-	{ on = "e",         run = "forward --end-of-word",      desc = "Move forward to the end of the current or next word" },
-	{ on = "E",         run = "forward wide --end-of-word", desc = "Move forward to the end of the current or next WORD" },
-	{ on = "<A-b>",     run = "backward lean",              desc = "Move back to the start of the current or previous word" },
-	{ on = "<A-f>",     run = "forward lean --end-of-word", desc = "Move forward to the end of the current or next word" },
-	{ on = "<C-Left>",  run = "backward lean",              desc = "Move back to the start of the current or previous word" },
-	{ on = "<C-Right>", run = "forward lean --end-of-word", desc = "Move forward to the end of the current or next word" },
+	# Перемещение по словам
+	{ on = "b",         run = "backward",                   desc = "Перейти к началу текущего или предыдущего слова" },
+	{ on = "B",         run = "backward wide",              desc = "Перейти к началу текущего или предыдущего WORD" },
+	{ on = "w",         run = "forward",                    desc = "Перейти к началу следующего слова" },
+	{ on = "W",         run = "forward wide",               desc = "Перейти к началу следующего WORD" },
+	{ on = "e",         run = "forward --end-of-word",      desc = "Перейти к концу текущего или следующего слова" },
+	{ on = "E",         run = "forward wide --end-of-word", desc = "Перейти к концу текущего или следующего WORD" },
+	{ on = "<A-b>",     run = "backward lean",              desc = "Перейти к началу текущего или предыдущего слова" },
+	{ on = "<A-f>",     run = "forward lean --end-of-word", desc = "Перейти к концу текущего или следующего слова" },
+	{ on = "<C-Left>",  run = "backward lean",              desc = "Перейти к началу текущего или предыдущего слова" },
+	{ on = "<C-Right>", run = "forward lean --end-of-word", desc = "Перейти к концу текущего или следующего слова" },
 
-	# Line-wise movement
-	{ on = "0",      run = "move bol",        desc = "Move to the BOL" },
-	{ on = "$",      run = "move eol",        desc = "Move to the EOL" },
-	{ on = "_",      run = "move first-char", desc = "Move to the first non-whitespace character" },
-	{ on = "^",      run = "move first-char", desc = "Move to the first non-whitespace character" },
-	{ on = "<C-a>",  run = "move bol",        desc = "Move to the BOL" },
-	{ on = "<C-e>",  run = "move eol",        desc = "Move to the EOL" },
-	{ on = "<Home>", run = "move bol",        desc = "Move to the BOL" },
-	{ on = "<End>",  run = "move eol",        desc = "Move to the EOL" },
+	# Перемещение по строке
+	{ on = "0",      run = "move bol",        desc = "Перейти в начало строки" },
+	{ on = "$",      run = "move eol",        desc = "Перейти в конец строки" },
+	{ on = "_",      run = "move first-char", desc = "Перейти к первому непробельному символу" },
+	{ on = "^",      run = "move first-char", desc = "Перейти к первому непробельному символу" },
+	{ on = "<C-a>",  run = "move bol",        desc = "Перейти в начало строки" },
+	{ on = "<C-e>",  run = "move eol",        desc = "Перейти в конец строки" },
+	{ on = "<Home>", run = "move bol",        desc = "Перейти в начало строки" },
+	{ on = "<End>",  run = "move eol",        desc = "Перейти в конец строки" },
 
-	# Delete
-	{ on = "<Backspace>", run = "backspace",         desc = "Delete the character before the cursor" },
-	{ on = "<Delete>",    run = "backspace --under", desc = "Delete the character under the cursor" },
-	{ on = "<C-h>",       run = "backspace",         desc = "Delete the character before the cursor" },
-	{ on = "<C-d>",       run = "backspace --under", desc = "Delete the character under the cursor" },
+	# Удаление символов
+	{ on = "<Backspace>", run = "backspace",         desc = "Удалить символ перед курсором" },
+	{ on = "<Delete>",    run = "backspace --under", desc = "Удалить символ под курсором" },
+	{ on = "<C-h>",       run = "backspace",         desc = "Удалить символ перед курсором" },
+	{ on = "<C-d>",       run = "backspace --under", desc = "Удалить символ под курсором" },
 
-	# Kill
-	{ on = "<C-u>",         run = "kill bol",      desc = "Kill backwards to the BOL" },
-	{ on = "<C-k>",         run = "kill eol",      desc = "Kill forwards to the EOL" },
-	{ on = "<C-w>",         run = "kill backward", desc = "Kill backwards to the start of the current word" },
-	{ on = "<A-d>",         run = "kill forward",  desc = "Kill forwards to the end of the current word" },
-	{ on = "<C-Backspace>", run = "kill backward", desc = "Kill backwards to the start of the current word" },
-	{ on = "<C-Delete>",    run = "kill forward",  desc = "Kill forwards to the end of the current word" },
+	# Удаление текста
+	{ on = "<C-u>",         run = "kill bol",      desc = "Удалить текст от курсора до начала строки" },
+	{ on = "<C-k>",         run = "kill eol",      desc = "Удалить текст от курсора до конца строки" },
+	{ on = "<C-w>",         run = "kill backward", desc = "Удалить текст от курсора до начала текущего слова" },
+	{ on = "<A-d>",         run = "kill forward",  desc = "Удалить текст от курсора до конца текущего слова" },
+	{ on = "<C-Backspace>", run = "kill backward", desc = "Удалить текст от курсора до начала текущего слова" },
+	{ on = "<C-Delete>",    run = "kill forward",  desc = "Удалить текст от курсора до конца текущего слова" },
 
-	# Cut/Yank/Paste
-	{ on = "d", run = "delete --cut",                                      desc = "Cut selected characters" },
-	{ on = "D", run = [ "delete --cut", "move eol" ],                      desc = "Cut until EOL" },
-	{ on = "c", run = "delete --cut --insert",                             desc = "Cut selected characters, and enter insert mode" },
-	{ on = "C", run = [ "delete --cut --insert", "move eol" ],             desc = "Cut until EOL, and enter insert mode" },
-	{ on = "s", run = [ "delete --cut --insert", "move 1" ],               desc = "Cut current character, and enter insert mode" },
-	{ on = "S", run = [ "move bol", "delete --cut --insert", "move eol" ], desc = "Cut from BOL until EOL, and enter insert mode" },
-	{ on = "x", run = [ "delete --cut", "move 1 --in-operating" ],         desc = "Cut current character" },
-	{ on = "y", run = "yank",                                              desc = "Copy selected characters" },
-	{ on = "p", run = "paste",                                             desc = "Paste copied characters after the cursor" },
-	{ on = "P", run = "paste --before",                                    desc = "Paste copied characters before the cursor" },
+	# Вырезание, копирование и вставка
+	{ on = "d", run = "delete --cut",                                      desc = "Вырезать выделенные символы" },
+	{ on = "D", run = [ "delete --cut", "move eol" ],                      desc = "Вырезать текст до конца строки" },
+	{ on = "c", run = "delete --cut --insert",                             desc = "Вырезать выделенные символы и включить режим вставки" },
+	{ on = "C", run = [ "delete --cut --insert", "move eol" ],             desc = "Вырезать текст до конца строки и включить режим вставки" },
+	{ on = "s", run = [ "delete --cut --insert", "move 1" ],               desc = "Вырезать текущий символ и включить режим вставки" },
+	{ on = "S", run = [ "move bol", "delete --cut --insert", "move eol" ], desc = "Вырезать всю строку и включить режим вставки" },
+	{ on = "x", run = [ "delete --cut", "move 1 --in-operating" ],         desc = "Вырезать текущий символ" },
+	{ on = "y", run = "yank",                                              desc = "Скопировать выделенные символы" },
+	{ on = "p", run = "paste",                                             desc = "Вставить скопированные символы после курсора" },
+	{ on = "P", run = "paste --before",                                    desc = "Вставить скопированные символы перед курсором" },
 
-	# Undo/Redo/Casefy
-	{ on = "u",     run = [ "undo", "casefy lower" ], desc = "Undo, or lowercase if in visual mode" },
-	{ on = "U",     run = "casefy upper",             desc = "Uppercase" },
-	{ on = "<C-r>", run = "redo",                     desc = "Redo the last operation" },
+	# Отмена, повтор и изменение регистра
+	{ on = "u",     run = [ "undo", "casefy lower" ], desc = "Отменить действие или преобразовать в строчные буквы в режиме выделения" },
+	{ on = "U",     run = "casefy upper",             desc = "Преобразовать в заглавные буквы" },
+	{ on = "<C-r>", run = "redo",                     desc = "Повторить отменённое действие" },
 
-	# History
-	{ on = "k",      run = "recall -1", desc = "Recall previous input" },
-	{ on = "j",      run = "recall 1",  desc = "Recall next input" },
-	{ on = "<Up>",   run = "recall -1", desc = "Recall previous input" },
-	{ on = "<Down>", run = "recall 1",  desc = "Recall next input" },
-	{ on = "<C-p>",  run = "recall -1", desc = "Recall previous input" },
-	{ on = "<C-n>",  run = "recall 1",  desc = "Recall next input" },
+	# История ввода
+	{ on = "k",      run = "recall -1", desc = "Предыдущая запись истории ввода" },
+	{ on = "j",      run = "recall 1",  desc = "Следующая запись истории ввода" },
+	{ on = "<Up>",   run = "recall -1", desc = "Предыдущая запись истории ввода" },
+	{ on = "<Down>", run = "recall 1",  desc = "Следующая запись истории ввода" },
+	{ on = "<C-p>",  run = "recall -1", desc = "Предыдущая запись истории ввода" },
+	{ on = "<C-n>",  run = "recall 1",  desc = "Следующая запись истории ввода" },
 
-	# Help
-	{ on = "~",    run = "help", desc = "Open help" },
-	{ on = "<F1>", run = "help", desc = "Open help" },
+	# Справка
+	{ on = "~",    run = "help", desc = "Открыть справку" },
+	{ on = "<F1>", run = "help", desc = "Открыть справку" },
 ]
 
 [confirm]
 
 keymap = [
-	{ on = "<Esc>",   run = "close",          desc = "Cancel the confirm" },
-	{ on = "<C-[>",   run = "close",          desc = "Cancel the confirm" },
-	{ on = "<C-c>",   run = "close",          desc = "Cancel the confirm" },
-	{ on = "<Enter>", run = "close --submit", desc = "Submit the confirm" },
+	{ on = "<Esc>",   run = "close",          desc = "Отменить подтверждение" },
+	{ on = "<C-[>",   run = "close",          desc = "Отменить подтверждение" },
+	{ on = "<C-c>",   run = "close",          desc = "Отменить подтверждение" },
+	{ on = "<Enter>", run = "close --submit", desc = "Подтвердить действие" },
 
-	{ on = "n", run = "close",          desc = "Cancel the confirm" },
-	{ on = "y", run = "close --submit", desc = "Submit the confirm" },
+	{ on = "n", run = "close",          desc = "Отменить подтверждение" },
+	{ on = "y", run = "close --submit", desc = "Подтвердить действие" },
 
-	{ on = "k", run = "arrow prev", desc = "Previous line" },
-	{ on = "j", run = "arrow next", desc = "Next line" },
+	{ on = "k", run = "arrow prev", desc = "Предыдущая строка" },
+	{ on = "j", run = "arrow next", desc = "Следующая строка" },
 
-	{ on = "<Up>",   run = "arrow prev", desc = "Previous line" },
-	{ on = "<Down>", run = "arrow next", desc = "Next line" },
+	{ on = "<Up>",   run = "arrow prev", desc = "Предыдущая строка" },
+	{ on = "<Down>", run = "arrow next", desc = "Следующая строка" },
 
-	# Help
-	{ on = "~",    run = "help", desc = "Open help" },
-	{ on = "<F1>", run = "help", desc = "Open help" },
+	# Справка
+	{ on = "~",    run = "help", desc = "Открыть справку" },
+	{ on = "<F1>", run = "help", desc = "Открыть справку" },
 ]
 
 [cmp]
 
 keymap = [
-	{ on = "<C-c>",   run = "close",                                      desc = "Cancel completion" },
-	{ on = "<Tab>",   run = "close --submit",                             desc = "Submit the completion" },
-	{ on = "<Enter>", run = [ "close --submit", "input:close --submit" ], desc = "Complete and submit the input" },
+	{ on = "<C-c>",   run = "close",                                      desc = "Отменить автодополнение" },
+	{ on = "<Tab>",   run = "close --submit",                             desc = "Принять вариант автодополнения" },
+	{ on = "<Enter>", run = [ "close --submit", "input:close --submit" ], desc = "Завершить автодополнение и подтвердить ввод" },
 
-	{ on = "<A-k>", run = "arrow prev", desc = "Previous item" },
-	{ on = "<A-j>", run = "arrow next", desc = "Next item" },
+	{ on = "<A-k>", run = "arrow prev", desc = "Предыдущий вариант" },
+	{ on = "<A-j>", run = "arrow next", desc = "Следующий вариант" },
 
-	{ on = "<Up>",   run = "arrow prev", desc = "Previous item" },
-	{ on = "<Down>", run = "arrow next", desc = "Next item" },
+	{ on = "<Up>",   run = "arrow prev", desc = "Предыдущий вариант" },
+	{ on = "<Down>", run = "arrow next", desc = "Следующий вариант" },
 
-	{ on = "<C-p>", run = "arrow prev", desc = "Previous item" },
-	{ on = "<C-n>", run = "arrow next", desc = "Next item" },
+	{ on = "<C-p>", run = "arrow prev", desc = "Предыдущий вариант" },
+	{ on = "<C-n>", run = "arrow next", desc = "Следующий вариант" },
 
-	# Help
-	{ on = "~",    run = "help", desc = "Open help" },
-	{ on = "<F1>", run = "help", desc = "Open help" },
+	# Справка
+	{ on = "~",    run = "help", desc = "Открыть справку" },
+	{ on = "<F1>", run = "help", desc = "Открыть справку" },
 ]
 
 [help]
 
 keymap = [
-	{ on = "<Esc>",   run = "escape",         desc = "Enter normal mode, or hide help menu" },
-	{ on = "<C-[>",   run = "escape",         desc = "Enter normal mode, or hide help menu" },
-	{ on = "<C-c>",   run = "close",          desc = "Close help menu" },
-	{ on = "<Enter>", run = "close --submit", desc = "Close help menu and run selected action(s)" },
+	{ on = "<Esc>",   run = "escape",         desc = "Вернуться в обычный режим или скрыть справку" },
+	{ on = "<C-[>",   run = "escape",         desc = "Вернуться в обычный режим или скрыть справку" },
+	{ on = "<C-c>",   run = "close",          desc = "Закрыть окно справки" },
+	{ on = "<Enter>", run = "close --submit", desc = "Закрыть справку и выполнить выбранные действия" },
 
-	# Navigation
-	{ on = "k", run = "arrow prev", desc = "Previous line" },
-	{ on = "j", run = "arrow next", desc = "Next line" },
+	# Навигация
+	{ on = "k", run = "arrow prev", desc = "Предыдущая строка" },
+	{ on = "j", run = "arrow next", desc = "Следующая строка" },
 
-	{ on = "<Up>",   run = "arrow prev", desc = "Previous line" },
-	{ on = "<Down>", run = "arrow next", desc = "Next line" },
+	{ on = "<Up>",   run = "arrow prev", desc = "Предыдущая строка" },
+	{ on = "<Down>", run = "arrow next", desc = "Следующая строка" },
 
-	{ on = "<C-p>", run = "arrow prev", desc = "Previous line" },
-	{ on = "<C-n>", run = "arrow next", desc = "Next line" },
+	{ on = "<C-p>", run = "arrow prev", desc = "Предыдущая строка" },
+	{ on = "<C-n>", run = "arrow next", desc = "Следующая строка" },
 ]

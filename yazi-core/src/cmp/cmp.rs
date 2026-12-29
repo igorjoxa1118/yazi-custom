@@ -20,7 +20,7 @@ pub struct Cmp {
 }
 
 impl Cmp {
-	// --- Matches
+	// --- Совпадения
 	pub fn window(&self) -> &[CmpItem] {
 		let end = (self.offset + self.limit()).min(self.matches.len());
 		&self.matches[self.offset..end]
@@ -28,7 +28,7 @@ impl Cmp {
 
 	pub fn selected(&self) -> Option<&CmpItem> { self.matches.get(self.cursor) }
 
-	// --- Cursor
+	// --- Курсор
 	pub fn rel_cursor(&self) -> usize { self.cursor - self.offset }
 }
 

@@ -36,14 +36,14 @@ impl Actor for Sort {
 			}
 		};
 
-		// Apply to CWD and parent
+		// Применить к текущему и родительскому каталогам
 		if apply(cx.current_mut()) | cx.parent_mut().is_some_and(apply) {
 			act!(mgr:hover, cx)?;
 			act!(mgr:update_paged, cx)?;
 			cx.tasks.prework_sorted(&cx.mgr.tabs[cx.tab].current.entries);
 		}
 
-		// Apply to hovered
+		// Применить к текущему файлу под курсором
 		if let Some(h) = cx.hovered_folder_mut()
 			&& apply(h)
 		{

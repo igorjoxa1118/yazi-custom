@@ -37,7 +37,7 @@ impl Actor for Create {
 			}
 
 			let Ok(new) = cwd.try_join(&name) else {
-				bail!("Failed to join new name with CWD");
+				bail!("Не удалось сформировать путь из нового имени и текущего каталога");
 			};
 
 			if !force
@@ -71,7 +71,7 @@ impl Create {
 			ok_or_not_found!(engine::remove_file(&new).await);
 			engine::create(&new).await?;
 		} else {
-			bail!("Cannot create file at root");
+			bail!("Нельзя создать файл в корне файловой системы");
 		}
 
 		if let Ok(real) = engine::casefold(&new).await

@@ -56,7 +56,7 @@ impl Domains {
 			}
 
 			if service.kind() == AuthKind::Hub {
-				return Err(E::custom("Hub services require a `*` catch-all domain"));
+				return Err(E::custom("Для служб Hub требуется домен общего назначения `*`"));
 			}
 			domains.exact.insert(domain, service);
 		}
@@ -73,7 +73,7 @@ impl<'de> DeserializeSeed<'de> for DomainSeed<'_> {
 	fn deserialize<D: Deserializer<'de>>(self, deserializer: D) -> Result<Self::Value, D::Error> {
 		let mut domains = match self.0 {
 			Scheme::Regular | Scheme::Search => {
-				return Err(D::Error::custom("scheme cannot be configured"));
+				return Err(D::Error::custom("эту схему нельзя настроить"));
 			}
 			Scheme::Sftp => {
 				let map = HashMap::<Domain<'static>, ServiceSftp>::deserialize(deserializer)?;
@@ -84,7 +84,7 @@ impl<'de> DeserializeSeed<'de> for DomainSeed<'_> {
 			Scheme::Custom(_) => {
 				let map = HashMap::<Domain<'static>, Service>::deserialize(deserializer)?;
 				if map.values().any(|service| matches!(service, Service::Sftp(_))) {
-					return Err(D::Error::custom("SFTP services must use the `sftp` scheme"));
+					return Err(D::Error::custom("Службы SFTP должны использовать схему `sftp`"));
 				}
 				Domains::from_map(map)?
 			}

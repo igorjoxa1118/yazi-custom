@@ -30,7 +30,7 @@ impl Actor for PluginDo {
 		};
 
 		if let Err(e) = Loader::compatible_or_error(&opt.name, chunk) {
-			succ!(NotifyProxy::push_error("Incompatible plugin", e.to_string()));
+			succ!(NotifyProxy::push_error("Несовместимый плагин", e.to_string()));
 		}
 
 		if opt.effective_mode(chunk) != PluginMode::Sync {

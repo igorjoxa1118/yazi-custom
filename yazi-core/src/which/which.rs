@@ -10,7 +10,7 @@ pub struct Which {
 	pub cands: Vec<ChordArc>,
 	pub times: usize,
 
-	// Active state
+	// Активное состояние
 	pub active: bool,
 	pub silent: bool,
 }

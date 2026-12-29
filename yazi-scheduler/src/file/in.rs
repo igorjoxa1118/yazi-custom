@@ -158,7 +158,7 @@ impl TaskIn for FileInCopy {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Copy {} to {}", self.from.display(), self.to.display()).into()
+		format!("Копирование: {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -219,7 +219,7 @@ impl TaskIn for FileInMove {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Move {} to {}", self.from.display(), self.to.display()).into()
+		format!("Перемещение: {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -297,7 +297,7 @@ impl TaskIn for FileInLink {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Link {} to {}", self.from.display(), self.to.display()).into()
+		format!("Символическая ссылка: {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -323,7 +323,7 @@ impl TaskIn for FileInHardlink {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Hardlink {} to {}", self.from.display(), self.to.display()).into()
+		format!("Жёсткая ссылка: {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -345,7 +345,7 @@ impl TaskIn for FileInDelete {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Delete {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Удаление: {}", self.target.display()).into() }
 }
 
 // --- Trash
@@ -365,7 +365,7 @@ impl TaskIn for FileInTrash {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Trash {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Перемещение в корзину: {}", self.target.display()).into() }
 }
 
 // --- Download
@@ -387,7 +387,7 @@ impl TaskIn for FileInDownload {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Download {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Загрузка: {}", self.target.display()).into() }
 }
 
 // --- Upload
@@ -409,5 +409,5 @@ impl TaskIn for FileInUpload {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Upload {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Выгрузка: {}", self.target.display()).into() }
 }

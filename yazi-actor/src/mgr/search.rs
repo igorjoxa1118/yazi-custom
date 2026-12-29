@@ -40,7 +40,7 @@ impl Actor for Search {
 	}
 }
 
-// --- Do
+// --- Выполнение
 pub struct SearchDo;
 
 impl Actor for SearchDo {
@@ -57,7 +57,7 @@ impl Actor for SearchDo {
 		let hidden = tab.pref.show_hidden;
 		let r#in = opt.r#in.as_ref().map_or_else(|| tab.cwd().as_url(), |u| u.as_url());
 		let Ok(cwd) = r#in.to_search(&opt.subject) else {
-			succ!(NotifyProxy::push_warn("Search", "Only local filesystem searches are supported"));
+			succ!(NotifyProxy::push_warn("Поиск", "Поддерживается поиск только в локальной файловой системе"));
 		};
 
 		tab.search = Some(tokio::spawn(async move {
@@ -98,7 +98,7 @@ impl Actor for SearchDo {
 	}
 }
 
-// --- Stop
+// --- Остановка
 pub struct SearchStop;
 
 impl Actor for SearchStop {

@@ -30,7 +30,7 @@ impl Tabs {
 	pub fn idx(&self, id: Id) -> Option<usize> { self.items.iter().position(|tab| tab.id == id) }
 
 	pub fn set_idx(&mut self, idx: usize) {
-		// Reset the preview of the last active tab
+		// Сбросить предпросмотр последней активной вкладки
 		if let Some(active) = self.items.get_mut(self.cursor) {
 			active.preview.reset_image();
 		}

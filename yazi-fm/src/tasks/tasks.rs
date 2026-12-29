@@ -36,7 +36,7 @@ impl Widget for Tasks<'_> {
 		yazi_widgets::clear::Clear::default().render(area, buf);
 
 		let block = Block::bordered()
-			.title(Line::styled("Tasks", THEME.tasks.title.get()))
+			.title(Line::styled("Задачи", THEME.tasks.title.get()))
 			.title_alignment(Alignment::Center)
 			.border_type(BorderType::Rounded)
 			.border_style(THEME.tasks.border.get());

@@ -29,9 +29,9 @@ end
 function M:spot_base(_, selected)
 	local function yield(s)
 		coroutine.yield {
-			ui.Row({ "Multi" }):style(ui.Style():fg("green")),
-			ui.Row { "  Size:", s },
-			ui.Row { "  Count:", string.format("%d selected", #selected) },
+			ui.Row({ "Несколько файлов" }):style(ui.Style():fg("green")),
+			ui.Row { "  Размер:", s },
+			ui.Row { "  Количество:", string.format("Выбрано: %d", #selected) },
 		}
 	end
 

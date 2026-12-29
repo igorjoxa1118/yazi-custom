@@ -47,10 +47,10 @@ function M:spot_base(job)
 	end
 
 	return {
-		ui.Row({ "Image" }):style(ui.Style():fg("green")),
-		ui.Row { "  Format:", tostring(info.format) },
-		ui.Row { "  Size:", string.format("%dx%d", info.w, info.h) },
-		ui.Row { "  Color:", tostring(info.color) },
+		ui.Row({ "Изображение" }):style(ui.Style():fg("green")),
+		ui.Row { "  Формат:", tostring(info.format) },
+		ui.Row { "  Размер:", string.format("%dx%d", info.w, info.h) },
+		ui.Row { "  Цвет:", tostring(info.color) },
 	}
 end
 

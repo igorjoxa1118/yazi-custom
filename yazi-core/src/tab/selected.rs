@@ -43,14 +43,14 @@ impl Selected {
 		I: IntoIterator<Item = T>,
 		T: AsUrl + Into<File>,
 	{
-		// If it has appeared as a parent
+		// Если файл уже встречался как родительский элемент
 		let files: Vec<_> =
 			files.into_iter().filter(|f| !self.parents.contains_key(&UrlCov::new(f.as_url()))).collect();
 		if files.is_empty() {
 			return 0;
 		}
 
-		// If it has appeared as a child
+		// Если файл уже встречался как вложенный элемент
 		let mut parent = files[0].as_url().parent();
 		while let Some(u) = parent {
 			if self.inner.contains_key(&UrlCov::new(u)) {
@@ -59,13 +59,13 @@ impl Selected {
 			parent = u.parent();
 		}
 
-		// Mark the files as selected children with a timestamp
+		// Отметить файлы как выделенные вложенные элементы и присвоить им временные метки
 		let (now, fl, il) = (timestamp_us(), files.len(), self.inner.len());
 		self
 			.inner
 			.extend(files.into_iter().enumerate().map(|(i, f)| (FileCov(f.into()), now + i as u64)));
 
-		// Update the parent counts
+		// Обновить счётчики родительских каталогов
 		if let Some((first, _)) = self.inner.get_index(il) {
 			let mut parent = first.url.parent();
 			while let Some(u) = parent {
@@ -186,7 +186,7 @@ mod tests {
 		assert!(s.inner.is_empty());
 		assert!(s.parents.is_empty());
 
-		// Relative path with an empty parent (root)
+		// Относительный путь без родительского каталога (корень)
 		assert!(s.add(f("a")));
 		assert!(s.remove(Path::new("a")));
 		assert!(s.inner.is_empty());

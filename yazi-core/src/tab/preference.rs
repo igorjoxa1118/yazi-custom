@@ -5,12 +5,12 @@ use yazi_fs::{FilesSorter, SortBy, SortFallback};
 
 #[derive(Clone, PartialEq)]
 pub struct Preference {
-	// Display
+	// Отображение
 	pub name:        String,
 	pub linemode:    Arc<String>,
 	pub show_hidden: bool,
 
-	// Sorting
+	// Сортировка
 	pub sort_by:        SortBy,
 	pub sort_sensitive: bool,
 	pub sort_reverse:   bool,
@@ -22,12 +22,12 @@ pub struct Preference {
 impl Default for Preference {
 	fn default() -> Self {
 		Self {
-			// Display
+			// Отображение
 			name:        String::new(),
 			linemode:    YAZI.mgr.linemode.load_full(),
 			show_hidden: YAZI.mgr.show_hidden.get(),
 
-			// Sorting
+			// Сортировка
 			sort_by:        YAZI.mgr.sort_by.get(),
 			sort_sensitive: YAZI.mgr.sort_sensitive.get(),
 			sort_reverse:   YAZI.mgr.sort_reverse.get(),

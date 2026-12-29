@@ -38,7 +38,7 @@ impl Preview {
 impl DeserializeOverHook for Preview {
 	fn deserialize_over_hook(self) -> Result<Self, toml::de::Error> {
 		create_owned_dir_blocking(&self.cache_dir)
-			.context(format!("Failed to create cache directory: {}", self.cache_dir.display()))
+			.context(format!("Не удалось создать каталог кэша: {}", self.cache_dir.display()))
 			.map_err(|err| serde::de::Error::custom(format!("{err:#}")))?;
 
 		Ok(self)
@@ -54,7 +54,7 @@ where
 		Ok(Xdg::temp_dir().to_owned())
 	} else {
 		sanitize_path(path).ok_or_else(|| {
-			serde::de::Error::custom("cache_dir must be either empty or an absolute path.")
+			serde::de::Error::custom("cache_dir должен быть пустым или содержать абсолютный путь.")
 		})
 	}
 }
@@ -67,7 +67,7 @@ where
 	if value <= 100 {
 		Ok(value)
 	} else {
-		Err(serde::de::Error::custom("image_delay must be between 0 and 100."))
+		Err(serde::de::Error::custom("image_delay должен иметь значение от 0 до 100."))
 	}
 }
 
@@ -79,6 +79,6 @@ where
 	if (50..=90).contains(&value) {
 		Ok(value)
 	} else {
-		Err(serde::de::Error::custom("image_quality must be between 50 and 90."))
+		Err(serde::de::Error::custom("image_quality должен иметь значение от 50 до 90."))
 	}
 }

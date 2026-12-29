@@ -26,7 +26,7 @@ impl Backstack {
 			self.stack.truncate(self.cursor + 1);
 		}
 
-		// Only keep 30 URLs before the cursor, the cleanup threshold is 60
+		// Хранить не более 30 URL перед курсором; очистка выполняется при достижении 60
 		if self.stack.len() > 60 {
 			let start = self.cursor.saturating_sub(30);
 			self.stack.drain(..start);

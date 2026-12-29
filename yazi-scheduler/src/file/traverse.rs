@@ -190,13 +190,13 @@ where
 			src
 		};
 
-		() = err!(on_dir(dest.as_url()).await, "Cannot process directory {dest:?}");
+		() = err!(on_dir(dest.as_url()).await, "Не удалось обработать каталог {dest:?}");
 
 		while let Ok(Some(dent)) = it.next().await {
 			let from = dent.url();
 			let cha = err!(
 				super::File::cha(&from, task.follow(), Some(dent)).await,
-				"Cannot get metadata for {from:?}"
+				"Не удалось получить метаданные: {from:?}"
 			);
 
 			let follow_symlink = cha.is_link() && task.follow();
@@ -207,12 +207,12 @@ where
 
 			let to = if root.is_some() {
 				let name = from.name().unwrap();
-				Some(err!(dest.try_join(name), "Cannot join {dest:?} with {}", name.display()))
+				Some(err!(dest.try_join(name), "Не удалось объединить путь {dest:?} с {}", name.display()))
 			} else {
 				None
 			};
 
-			err!(on_file(task.spawn(from, to, cha), cha).await, "Cannot process file");
+			err!(on_file(task.spawn(from, to, cha), cha).await, "Не удалось обработать файл");
 		}
 	}
 

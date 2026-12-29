@@ -41,7 +41,7 @@ function M:fetch(job)
 				i = i + 1
 			elseif not ignore then
 				coroutine.yield(f, {
-					error = Err("Failed to determine MIME type for `%s`", f.url),
+					error = Err("Не удалось определить тип MIME для `%s`", f.url),
 					retry = true,
 				})
 				i = i + 1
@@ -51,7 +51,7 @@ function M:fetch(job)
 
 		for j = i, #paths do
 			coroutine.yield(job.files[j], {
-				error = Err("Failed to read `file` output"),
+				error = Err("Не удалось прочитать вывод `file`"),
 				retry = true,
 			})
 		end
@@ -89,7 +89,7 @@ function M.spawn_file1(paths)
 		local e = Error.fs {
 			kind = err.kind or "Other",
 			code = err.code,
-			message = string.format("Failed to start `%s`, error: %s", bin, err),
+			message = string.format("Не удалось запустить `%s`: %s", bin, err),
 		}
 		return nil, e
 	elseif windows then

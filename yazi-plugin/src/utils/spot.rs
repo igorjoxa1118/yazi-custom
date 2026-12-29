@@ -26,7 +26,7 @@ impl Utils {
 					merge: Default::default(),
 					titles: vec![(
 						ratatui_widgets::block::TitlePosition::Top,
-						ratatui_core::text::Line::raw("Spot").centered().style(THEME.spot.title.get()),
+						ratatui_core::text::Line::raw("Сведения о файле").centered().style(THEME.spot.title.get()),
 					)],
 				}),
 				Renderable::Table(Box::new(table)),

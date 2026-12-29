@@ -71,7 +71,7 @@ impl<'a> Reconciler<'a> {
 	}
 }
 
-// --- Patch
+// --- Изменения
 #[derive(Default)]
 struct Patch<'a> {
 	removal: Vec<UrlBuf>,

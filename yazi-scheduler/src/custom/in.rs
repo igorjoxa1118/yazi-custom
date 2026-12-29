@@ -28,7 +28,7 @@ impl TaskIn for CustomIn {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		if self.title.is_empty() { "Run custom task".into() } else { Cow::Borrowed(&self.title) }
+		if self.title.is_empty() { "Выполнение пользовательской задачи".into() } else { Cow::Borrowed(&self.title) }
 	}
 
 	fn set_title(&mut self, title: impl Into<SStr>) -> &mut Self {

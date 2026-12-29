@@ -39,8 +39,8 @@ impl Actor for Trigger {
 			let mut dir = engine::read_dir(&parent).await?;
 			let mut cache = vec![];
 
-			// "/" is both a directory separator and the root directory per se
-			// As there's no parent directory for the FS root, it is a special case
+			// «/» одновременно является разделителем каталогов и обозначением корневого каталога
+			// Поскольку у корня файловой системы нет родительского каталога, для него предусмотрен отдельный случай
 			if parent.loc() == "/" {
 				cache.push(CmpItem { name: Default::default(), is_dir: true });
 			}
@@ -71,16 +71,16 @@ impl Trigger {
 			return None; // We don't complete a `sftp://test`, but `sftp://test/`
 		}
 
-		// Spec
+		// Спецификация
 		let spec = spec.zeroed();
 		if spec.kind.is_local() && path.as_strand() == "~" {
 			return None; // We don't complete a `~`, but `~/`
 		}
 
-		// Child
+		// Дочерний каталог
 		let child = path.rsplit_pred(AnyAsciiChar::SEP).map_or(path.dyn_path(), |(_, c)| c).to_owned();
 
-		// Parent
+		// Родительский каталог
 		let url = UrlCow::try_from((spec.clone().zeroed(), path)).ok()?;
 		let abs = if let Some(u) = engine::try_absolute(&url) { u } else { url };
 		let parent = abs.loc().try_strip_suffix(&child).ok()?;

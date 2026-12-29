@@ -28,7 +28,7 @@ impl Process {
 		if let Err(e) = result {
 			NotifyProxy::push_warn(
 				cmd.to_string_lossy().into_owned(),
-				format!("Failed to start process: {e}"),
+				format!("Не удалось запустить процесс: {e}"),
 			);
 			return Ok(self.ops.out(id, ProcessOutBlock::Succ));
 		}
@@ -36,9 +36,9 @@ impl Process {
 		let status = result.unwrap().wait().await?;
 		if !status.success() {
 			let content = match status.code() {
-				Some(130) => return Ok(self.ops.out(id, ProcessOutBlock::Succ)), // Ctrl-C pressed by user
-				Some(code) => format!("Process exited with status code: {code}"),
-				None => "Process terminated by signal".to_string(),
+				Some(130) => return Ok(self.ops.out(id, ProcessOutBlock::Succ)), // Пользователь нажал Ctrl-C
+				Some(code) => format!("Процесс завершился с кодом: {code}"),
+				None => "Процесс завершён по сигналу".to_string(),
 			};
 			NotifyProxy::push_warn(cmd.to_string_lossy().into_owned(), content);
 		}
@@ -70,11 +70,11 @@ impl Process {
 				status = child.wait() => {
 					let status = status.map_err(anyhow::Error::from)?;
 					self.ops.out(task.id, ProcessOutBg::Log(match status.code() {
-						Some(code) => format!("Exited with status code: {code}"),
-						None => "Process terminated by signal".to_string(),
+						Some(code) => format!("Процесс завершился с кодом: {code}"),
+						None => "Процесс завершён по сигналу".to_string(),
 					}));
 					if !status.success() {
-						Err(anyhow!("Process failed"))?;
+						Err(anyhow!("Ошибка выполнения процесса"))?;
 					}
 					break;
 				}

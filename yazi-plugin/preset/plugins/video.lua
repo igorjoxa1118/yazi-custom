@@ -42,7 +42,7 @@ function M:preload(job)
 	if not meta then
 		return true, err
 	elseif not meta.format.duration then
-		return true, Err("Failed to get video duration")
+		return true, Err("Не удалось определить длительность видео")
 	end
 
 	local pic = M.has_pic(meta)
@@ -74,13 +74,13 @@ function M:preload(job)
 	}):output()
 
 	if not output then
-		return true, Err("Failed to start `ffmpeg`, error: %s", err)
+		return true, Err("Не удалось запустить `ffmpeg`: %s", err)
 	elseif output.status.success then
 		return true
 	elseif output.stderr:find("No filtered frames for output stream", 1, true) then
-		return true, Err("No more keyframes available")
+		return true, Err("Больше нет доступных ключевых кадров")
 	else
-		return false, Err("`ffmpeg` exited with error code %s: %s", output.status.code, output.stderr)
+		return false, Err("`ffmpeg` завершился с кодом ошибки %s: %s", output.status.code, output.stderr)
 	end
 end
 
@@ -109,18 +109,18 @@ function M:spot_base(job)
 
 	local dur = meta.format.duration or 0
 	local rows = {
-		ui.Row({ "Video" }):style(ui.Style():fg("green")),
-		ui.Row { "  Duration:", string.format("%d:%02d", math.floor(dur / 60), math.floor(dur % 60)) },
+		ui.Row({ "Видео" }):style(ui.Style():fg("green")),
+		ui.Row { "  Длительность:", string.format("%d:%02d", math.floor(dur / 60), math.floor(dur % 60)) },
 	}
 
 	for i, s in ipairs(meta.streams) do
 		if s.codec_type == "video" then
-			rows[#rows + 1] = ui.Row { string.format("  Stream %d:", i), "video" }
-			rows[#rows + 1] = ui.Row { "    Codec:", s.codec_name }
-			rows[#rows + 1] = ui.Row { "    Size:", string.format("%dx%d", s.width, s.height) }
+			rows[#rows + 1] = ui.Row { string.format("  Поток %d:", i), "video" }
+			rows[#rows + 1] = ui.Row { "    Кодек:", s.codec_name }
+			rows[#rows + 1] = ui.Row { "    Размер:", string.format("%dx%d", s.width, s.height) }
 		elseif s.codec_type == "audio" then
-			rows[#rows + 1] = ui.Row { string.format("  Stream %d:", i), "audio" }
-			rows[#rows + 1] = ui.Row { "    Codec:", s.codec_name }
+			rows[#rows + 1] = ui.Row { string.format("  Поток %d:", i), "audio" }
+			rows[#rows + 1] = ui.Row { "    Кодек:", s.codec_name }
 		end
 	end
 	return rows
@@ -134,14 +134,14 @@ function M.list_meta(path, entries)
 
 	local output, err = cmd:arg({ "-show_entries", entries, "-of", "json=c=1", tostring(path) }):output()
 	if not output then
-		return nil, Err("Failed to start `ffprobe`, error: %s", err)
+		return nil, Err("Не удалось запустить `ffprobe`: %s", err)
 	end
 
 	local t = ya.json_decode(output.stdout)
 	if not t then
-		return nil, Err("Failed to decode `ffprobe` output: %s", output.stdout)
+		return nil, Err("Не удалось разобрать результат `ffprobe`: %s", output.stdout)
 	elseif type(t) ~= "table" then
-		return nil, Err("Invalid `ffprobe` output: %s", output.stdout)
+		return nil, Err("Некорректный результат `ffprobe`: %s", output.stdout)
 	end
 
 	t.format = t.format or {}

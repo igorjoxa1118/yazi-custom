@@ -30,7 +30,7 @@ impl File {
 		if !task.force {
 			task.to = unique_file(mem::take(&mut task.to), task.init().await?.is_dir())
 				.await
-				.context("Cannot determine unique destination name")?;
+				.context("Не удалось определить уникальное имя назначения")?;
 		}
 
 		self.ops.out(id, HookInOutCopy::new(&task.from, &task.to));
@@ -73,14 +73,14 @@ impl File {
 					warn!("Copy task partially done: {task:?}");
 					break;
 				}
-				// Operation not permitted (os error 1)
-				// Attribute not found (os error 93)
+				// Операция запрещена (код ошибки ОС 1)
+				// Атрибут не найден (код ошибки ОС 93)
 				Err(e)
 					if task.retry < YAZI.tasks.bizarre_retry.get()
 						&& matches!(e.raw_os_error(), Some(1) | Some(93)) =>
 				{
 					task.retry += 1;
-					self.ops.out(task.id, FileOutCopyDo::Log(format!("Retrying due to error: {e}")));
+					self.ops.out(task.id, FileOutCopyDo::Log(format!("Повтор операции после ошибки: {e}")));
 					return Ok(self.requeue(task, LOW));
 				}
 				Err(e) => ctx!(task, Err(e))?,
@@ -95,7 +95,7 @@ impl File {
 		if !task.force {
 			task.to = unique_file(mem::take(&mut task.to), task.init().await?.is_dir())
 				.await
-				.context("Cannot determine unique destination name")?;
+				.context("Не удалось определить уникальное имя назначения")?;
 		}
 
 		self.ops.out(id, HookInOutMove::new(&task.from, &task.to));
@@ -168,14 +168,14 @@ impl File {
 					warn!("Move task partially done: {task:?}");
 					break;
 				}
-				// Operation not permitted (os error 1)
-				// Attribute not found (os error 93)
+				// Операция запрещена (код ошибки ОС 1)
+				// Атрибут не найден (код ошибки ОС 93)
 				Err(e)
 					if task.retry < YAZI.tasks.bizarre_retry.get()
 						&& matches!(e.raw_os_error(), Some(1) | Some(93)) =>
 				{
 					task.retry += 1;
-					self.ops.out(task.id, FileOutMoveDo::Log(format!("Retrying due to error: {e}")));
+					self.ops.out(task.id, FileOutMoveDo::Log(format!("Повтор операции после ошибки: {e}")));
 					return Ok(self.requeue(task, LOW));
 				}
 				Err(e) => ctx!(task, Err(e))?,
@@ -187,7 +187,7 @@ impl File {
 	pub(crate) async fn link(&self, mut task: FileInLink) -> Result<(), FileOutLink> {
 		if !task.force {
 			task.to =
-				unique_file(task.to, false).await.context("Cannot determine unique destination name")?;
+				unique_file(task.to, false).await.context("Не удалось определить уникальное имя назначения")?;
 		}
 
 		self.ops.out(task.id, HookInOutLink::new(&task.from, &task.to));
@@ -248,7 +248,7 @@ impl File {
 
 		if !task.force {
 			task.to =
-				unique_file(task.to, false).await.context("Cannot determine unique destination name")?;
+				unique_file(task.to, false).await.context("Не удалось определить уникальное имя назначения")?;
 		}
 
 		self.ops.out(task.id, HookInOutHardlink::new(&task.from, &task.to));
@@ -341,7 +341,7 @@ impl File {
 			},
 			async |task, cha| {
 				Ok(if cha.is_orphan() {
-					Err(anyhow!("Failed to work on {task:?}: source of symlink doesn't exist"))?
+					Err(anyhow!("Не удалось выполнить задачу {task:?}: источник символической ссылки не существует"))?
 				} else {
 					self.ops.out(id, FileOutDownload::New(cha.len));
 					self.requeue(task, LOW);
@@ -362,8 +362,8 @@ impl File {
 	) -> Result<(), FileOutDownloadDo> {
 		let cha = task.cha.unwrap();
 
-		let cache = ctx!(task, task.target.cache_entry(), "Cannot determine cache path")?;
-		let cache_tmp = ctx!(task, Transaction::tmp(&cache).await, "Cannot determine download cache")?;
+		let cache = ctx!(task, task.target.cache_entry(), "Не удалось определить путь к кэшу")?;
+		let cache_tmp = ctx!(task, Transaction::tmp(&cache).await, "Не удалось определить путь к кэшу загрузки")?;
 
 		let mut rx = ctx!(task, engine::copy_progressive(&task.target, &cache_tmp, cha).await)?;
 		loop {
@@ -371,7 +371,7 @@ impl File {
 				Ok(0) => {
 					Local::regular(&cache).remove_dir_all().await.ok();
 					ctx!(task, Stamp::write(cha, task.target.as_url()).await)?;
-					ctx!(task, engine::rename(cache_tmp, cache).await, "Cannot persist downloaded file")?;
+					ctx!(task, engine::rename(cache_tmp, cache).await, "Не удалось сохранить загруженный файл")?;
 					break;
 				}
 				Ok(n) => self.ops.out(task.id, FileOutDownloadDo::Adv(n)),
@@ -379,14 +379,14 @@ impl File {
 					warn!("Download task partially done: {task:?}");
 					break;
 				}
-				// Operation not permitted (os error 1)
-				// Attribute not found (os error 93)
+				// Операция запрещена (код ошибки ОС 1)
+				// Атрибут не найден (код ошибки ОС 93)
 				Err(e)
 					if task.retry < YAZI.tasks.bizarre_retry.get()
 						&& matches!(e.raw_os_error(), Some(1) | Some(93)) =>
 				{
 					task.retry += 1;
-					self.ops.out(task.id, FileOutDownloadDo::Log(format!("Retrying due to error: {e}")));
+					self.ops.out(task.id, FileOutDownloadDo::Log(format!("Повтор операции после ошибки: {e}")));
 					return Ok(self.requeue(task, LOW));
 				}
 				Err(e) => ctx!(task, Err(e))?,
@@ -402,7 +402,7 @@ impl File {
 			task,
 			async |_dir| Ok(()),
 			async |task, cha| {
-				let cache = ctx!(task, task.cache.as_ref(), "Cannot determine cache path")?;
+				let cache = ctx!(task, task.cache.as_ref(), "Не удалось определить путь к кэшу")?;
 
 				Ok(match Self::cha(cache, true, None).await {
 					Ok(c) if c.mtime == cha.mtime => {}
@@ -425,13 +425,13 @@ impl File {
 
 	pub(crate) async fn upload_do(&self, task: FileInUpload) -> Result<(), FileOutUploadDo> {
 		let cha = task.cha.unwrap();
-		let cache = ctx!(task, task.cache.as_ref(), "Cannot determine cache path")?;
+		let cache = ctx!(task, task.cache.as_ref(), "Не удалось определить путь к кэшу")?;
 
 		let stamp = ctx!(task, Stamp::read(&task.target).await)?;
 		ctx!(task, stamp.validate(cha, task.target.as_url()))?;
 
 		let tmp =
-			ctx!(task, Transaction::tmp(&task.target).await, "Cannot determine temporary upload path")?;
+			ctx!(task, Transaction::tmp(&task.target).await, "Не удалось определить временный путь для выгрузки")?;
 		let mut rx = ctx!(
 			task,
 			engine::copy_progressive(cache, &tmp, Attrs {
@@ -447,15 +447,15 @@ impl File {
 			match rx.recv().await.unwrap_or(Ok(0)) {
 				Ok(0) => {
 					let cha =
-						ctx!(task, Self::cha(&task.target, true, None).await, "Cannot stat original file")?;
+						ctx!(task, Self::cha(&task.target, true, None).await, "Не удалось получить сведения об исходном файле")?;
 					if stamp.sig() != cha.hash_u128_str(&mut [0; 26]) {
-						Err(anyhow!("Failed to work on: {task:?}: remote file has changed during upload"))?;
+						Err(anyhow!("Не удалось выполнить задачу {task:?}: удалённый файл изменился во время выгрузки"))?;
 					}
 
-					ctx!(task, engine::rename(&tmp, &task.target).await, "Cannot persist uploaded file")?;
+					ctx!(task, engine::rename(&tmp, &task.target).await, "Не удалось сохранить выгруженный файл")?;
 
 					let cha =
-						ctx!(task, Self::cha(&task.target, true, None).await, "Cannot stat uploaded file")?;
+						ctx!(task, Self::cha(&task.target, true, None).await, "Не удалось получить сведения о выгруженном файле")?;
 					ctx!(task, Stamp::write(cha, task.target.as_url()).await)?;
 
 					break;

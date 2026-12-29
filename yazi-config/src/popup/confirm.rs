@@ -4,23 +4,23 @@ use yazi_codegen::{DeserializeOver, DeserializeOver2};
 
 #[derive(Deserialize, DeserializeOver, DeserializeOver2)]
 pub struct Confirm {
-	// trash
+	// Перемещение в корзину
 	pub(crate) trash_title: String,
 	trash_origin:           Origin,
 	trash_offset:           Offset,
 
-	// delete
+	// Удаление
 	pub(crate) delete_title: String,
 	delete_origin:           Origin,
 	delete_offset:           Offset,
 
-	// overwrite
+	// Перезапись
 	pub(crate) overwrite_title: String,
 	pub(crate) overwrite_body:  String,
 	overwrite_origin:           Origin,
 	overwrite_offset:           Offset,
 
-	// quit
+	// Выход
 	pub(crate) quit_title: String,
 	pub(crate) quit_body:  String,
 	quit_origin:           Origin,

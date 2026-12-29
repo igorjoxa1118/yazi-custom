@@ -25,7 +25,7 @@ impl Actor for BulkCreate {
 
 	fn act(cx: &mut Ctx, _: Self::Form) -> Result<Data> {
 		let Some(opener) = Self::opener() else {
-			succ!(NotifyProxy::push_warn("Bulk create", "No text opener found"));
+			succ!(NotifyProxy::push_warn("Массовое создание", "Не найден редактор текста"));
 		};
 
 		let cwd = cx.cwd().clone();
@@ -64,14 +64,14 @@ impl BulkCreate {
 		if todo.is_empty() {
 			return Ok(());
 		} else if !Self::ask_continue(&todo, None)? {
-			return Ok(()); // TODO: support `bulk_exit`?
+			return Ok(()); // TODO: добавить поддержку `bulk_exit`?
 		}
 
 		let _permit = WATCHER.acquire().await.unwrap();
 		let (mut failed, mut succeeded) = (vec![], Vec::with_capacity(todo.len()));
 		for entry in todo {
 			let Ok(dist) = cwd.try_join(entry.path) else {
-				failed.push((entry, anyhow!("Invalid path")));
+				failed.push((entry, anyhow!("Некорректный путь")));
 				continue;
 			};
 
@@ -81,7 +81,7 @@ impl BulkCreate {
 				engine::create_dir_all(parent).await.ok();
 				engine::create_new(&dist).await.map(|_| ())
 			} else {
-				Err(io::Error::other("No parent directory"))
+				Err(io::Error::other("Отсутствует родительский каталог"))
 			};
 
 			if let Err(e) = result {
@@ -89,7 +89,7 @@ impl BulkCreate {
 			} else if let Ok(f) = engine::file(dist).await {
 				succeeded.push(f);
 			} else {
-				failed.push((entry, anyhow!("Failed to retrieve file info")));
+				failed.push((entry, anyhow!("Не удалось получить сведения о файле")));
 			}
 		}
 
@@ -122,7 +122,7 @@ impl BulkCreate {
 			for entry in todo {
 				writeln!(w, "{entry}")?;
 			}
-			write!(w, "Continue to create? (y/N): ")?;
+			write!(w, "Продолжить создание? (y/N): ")?;
 			w.flush()?;
 		}
 
@@ -135,11 +135,11 @@ impl BulkCreate {
 		let mut stdout = TTY.lockout();
 		writeln!(stdout, "{}", EraseDisplay::All)?;
 
-		writeln!(stdout, "Failed to create:")?;
+		writeln!(stdout, "Не удалось создать:")?;
 		for (entry, err) in failed {
 			writeln!(stdout, "{entry}: {err}")?;
 		}
-		writeln!(stdout, "\nPress ENTER to exit")?;
+		writeln!(stdout, "\nНажмите ENTER для выхода")?;
 
 		stdout.flush()?;
 		TTY.reader().read_exact(&mut [0])?;

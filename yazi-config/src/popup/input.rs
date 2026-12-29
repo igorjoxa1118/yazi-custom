@@ -8,37 +8,37 @@ use yazi_widgets::input::InputOpt;
 pub struct Input {
 	pub cursor_blink: bool,
 
-	// cd
+	// Переход в каталог
 	cd_title:  String,
 	cd_origin: Origin,
 	cd_offset: Offset,
 
-	// create
+	// Создание
 	create_title:  [String; 2],
 	create_origin: Origin,
 	create_offset: Offset,
 
-	// rename
+	// Переименование
 	rename_title:  String,
 	rename_origin: Origin,
 	rename_offset: Offset,
 
-	// filter
+	// Фильтрация
 	filter_title:  String,
 	filter_origin: Origin,
 	filter_offset: Offset,
 
-	// find
+	// Поиск совпадения
 	find_title:  [String; 2],
 	find_origin: Origin,
 	find_offset: Offset,
 
-	// search
+	// Поиск файлов
 	search_title:  String,
 	search_origin: Origin,
 	search_offset: Offset,
 
-	// shell
+	// Команда оболочки
 	shell_title:  [String; 2],
 	shell_origin: Origin,
 	shell_offset: Offset,
@@ -122,7 +122,7 @@ impl Input {
 	pub fn tab_rename(&self) -> InputOpt {
 		InputOpt {
 			name: "tab-rename".to_owned(),
-			title: "Rename tab:".to_owned(),
+			title: "Переименовать вкладку:".to_owned(),
 			history: "shared".to_owned(),
 			position: Position::new(Origin::TopCenter, Offset {
 				x:      0,

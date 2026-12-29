@@ -3,11 +3,11 @@ local M = {}
 function M:peek(job)
 	local err
 	if job.mime == "null/file1-not-found" then
-		local s = ya.target_family() == "windows" and "Set it up correctly as per the Windows Installation Guide"
-			or "Make sure it's installed and restart Yazi"
-		err = string.format("Cannot find `%s` to detect the file's MIME type. %s.", require("mime.local").file1_bin(), s)
+		local s = ya.target_family() == "windows" and "Настройте его согласно руководству по установке для Windows"
+			or "Убедитесь, что программа установлена, и перезапустите Yazi"
+		err = string.format("Не удалось найти `%s` для определения типа MIME файла. %s.", require("mime.local").file1_bin(), s)
 	else
-		err = "Unknown error occurred while detecting MIME type"
+		err = "При определении типа MIME произошла неизвестная ошибка"
 	end
 
 	local line = ui.Line(err):reverse()

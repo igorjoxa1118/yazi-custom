@@ -1,7 +1,7 @@
 local M = {}
 
 function M:peek(job)
-	local line = ui.Line("Remote file, download to preview"):reverse()
+	local line = ui.Line("Удалённый файл. Скачайте его для предпросмотра"):reverse()
 	ya.preview_widget(job, ui.Text(line):area(job.area):wrap(ui.Wrap.YES))
 end
 

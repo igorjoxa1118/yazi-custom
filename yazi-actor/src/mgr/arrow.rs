@@ -19,10 +19,10 @@ impl Actor for Arrow {
 			succ!();
 		}
 
-		// Retrace
+		// Повторное отслеживание пути
 		tab.current.retrace();
 
-		// Visual selection
+		// Выделение в визуальном режиме
 		if let Some(visual) = tab.mode.visual_mut() {
 			visual.arrow(form.step, old, tab.current.cursor);
 		}

@@ -49,34 +49,34 @@ impl Input {
 		succ!(render!());
 	}
 
-	/// Searches for a word boundary and returns the movement in the cursor
-	/// position.
+	/// Ищет границу слова и возвращает величину перемещения курсора
+	/// .
 	///
 	/// A word boundary is where the [`CharKind`] changes.
 	///
 	/// If `skip_whitespace_first` is true, we skip initial whitespace.
-	/// Otherwise, we skip whitespace after reaching a word boundary.
+	/// В противном случае после достижения границы слова пропускаются пробельные символы.
 	///
 	/// If `stop_before_boundary` is true, returns how many characters the cursor
-	/// needs to move to be at the character *BEFORE* the word boundary, or until
-	/// the end of the iterator.
+	/// необходимо переместиться к символу *ПЕРЕД* границей слова либо до
+	/// конца итератора.
 	///
-	/// Otherwise, returns how many characters to move to reach right *AFTER* the
-	/// word boundary, or the end of the iterator.
+	/// В противном случае возвращается количество символов, на которое нужно переместиться, чтобы оказаться сразу *ПОСЛЕ*
+	/// границы слова или в конце итератора.
 	fn find_word_boundary(input: impl Iterator<Item = char> + Clone) -> usize {
 		fn count_spaces(input: impl Iterator<Item = char>) -> usize {
-			// Move until we don't see any more whitespace.
+			// Перемещаться, пока не закончатся пробельные символы.
 			input.take_while(|&c| CharKind::new(c) == CharKind::Space).count()
 		}
 
 		fn count_characters(mut input: impl Iterator<Item = char>) -> usize {
-			// Determine the current character class.
+			// Определить класс текущего символа.
 			let first = match input.next() {
 				Some(c) => CharKind::new(c),
 				None => return 0,
 			};
 
-			// Move until we see a different character class or the end of the iterator.
+			// Перемещаться до появления символа другого класса или до конца итератора.
 			input.take_while(|&c| CharKind::new(c) == first).count() + 1
 		}
 

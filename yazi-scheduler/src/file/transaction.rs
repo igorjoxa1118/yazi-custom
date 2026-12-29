@@ -17,7 +17,7 @@ impl Transaction {
 
 	async fn tmp_impl(url: Url<'_>) -> io::Result<UrlBuf> {
 		let Some(parent) = url.parent() else {
-			Err(io::Error::new(io::ErrorKind::InvalidInput, "Url has no parent"))?
+			Err(io::Error::new(io::ErrorKind::InvalidInput, "У URL отсутствует родительский каталог"))?
 		};
 
 		let mut h = foldhash::fast::FixedState::default().build_hasher();

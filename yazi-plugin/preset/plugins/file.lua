@@ -7,9 +7,9 @@ function M:peek(job)
 
 	local text
 	if output then
-		text = ui.Text.parse("----- File Type Classification -----\n\n" .. output.stdout)
+		text = ui.Text.parse("----- Определение типа файла -----\n\n" .. output.stdout)
 	else
-		text = ui.Text(string.format("Failed to start `%s`, error: %s", program, err))
+		text = ui.Text(string.format("Не удалось запустить `%s`: %s", program, err))
 	end
 
 	ya.preview_widget(job, text:area(job.area):wrap(ui.Wrap.YES))
@@ -55,17 +55,17 @@ function M:spot_base(job)
 	preloaders = #preloaders ~= 0 and preloaders or { "-" }
 
 	return {
-		ui.Row({ "Base" }):style(ui.Style():fg("green")),
-		ui.Row { "  Created:", cha.btime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.btime)) or "-" },
-		ui.Row { "  Modified:", cha.mtime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.mtime)) or "-" },
-		ui.Row { "  Mimetype:", job.mime },
+		ui.Row({ "Основное" }):style(ui.Style():fg("green")),
+		ui.Row { "  Создан:", cha.btime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.btime)) or "-" },
+		ui.Row { "  Изменён:", cha.mtime and os.date("%Y-%m-%d %H:%M:%S", math.floor(cha.mtime)) or "-" },
+		ui.Row { "  Тип MIME:", job.mime },
 		ui.Row {},
 
-		ui.Row({ "Plugins" }):style(ui.Style():fg("green")),
-		ui.Row { "  Spotter:", spotter and spotter.name or "-" },
-		ui.Row { "  Previewer:", previewer and previewer.name or "-" },
-		ui.Row({ "  Fetchers:", fetchers }):height(#fetchers),
-		ui.Row({ "  Preloaders:", preloaders }):height(#preloaders),
+		ui.Row({ "Плагины" }):style(ui.Style():fg("green")),
+		ui.Row { "  Сборщик сведений:", spotter and spotter.name or "-" },
+		ui.Row { "  Предпросмотрщик:", previewer and previewer.name or "-" },
+		ui.Row({ "  Загрузчики:", fetchers }):height(#fetchers),
+		ui.Row({ "  Предзагрузчики:", preloaders }):height(#preloaders),
 	}
 end
 

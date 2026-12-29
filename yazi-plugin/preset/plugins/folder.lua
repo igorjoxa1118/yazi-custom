@@ -5,7 +5,7 @@ local M = {}
 function M:peek(job)
 	local folder = cx.active.preview.folder
 	if not folder then
-		return ya.preview_widget(job, ui.Line("Loading..."):area(job.area):align(ui.Align.CENTER))
+		return ya.preview_widget(job, ui.Line("Загрузка..."):area(job.area):align(ui.Align.CENTER))
 	elseif folder.cwd ~= job.file.url then
 		return
 	end
@@ -17,7 +17,7 @@ function M:peek(job)
 
 	if #folder.files == 0 then
 		local done, err = folder.stage()
-		local s = not done and "Loading..." or not err and "No items" or string.format("Error: %s", err)
+		local s = not done and "Загрузка..." or not err and "Нет элементов" or string.format("Ошибка: %s", err)
 		return ya.preview_widget(job, ui.Text(s):area(job.area):align(ui.Align.CENTER):wrap(ui.Wrap.YES))
 	end
 
@@ -73,8 +73,8 @@ end
 function M:spot_base(job)
 	local function yield(s)
 		coroutine.yield {
-			ui.Row({ "Folder" }):style(ui.Style():fg("green")),
-			ui.Row { "  Size:", s },
+			ui.Row({ "Каталог" }):style(ui.Style():fg("green")),
+			ui.Row { "  Размер:", s },
 		}
 	end
 
@@ -84,7 +84,7 @@ function M:spot_base(job)
 
 		local it, size, last = fs.calc_size(job.file.url), 0, 0
 		if not it then
-			return yield("Error")
+			return yield("Ошибка")
 		end
 
 		while true do

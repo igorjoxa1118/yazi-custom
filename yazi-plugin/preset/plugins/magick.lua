@@ -53,9 +53,9 @@ function M:preload(job)
 
 	local status, err = cmd:arg(string.format("WEBP:%s", cache)):status()
 	if not status then
-		return true, Err("Failed to start `magick`, error: %s", err)
+		return true, Err("Не удалось запустить `magick`: %s", err)
 	elseif not status.success then
-		return false, Err("`magick` exited with error code: %s", status.code)
+		return false, Err("`magick` завершился с кодом ошибки: %s", status.code)
 	else
 		return true
 	end

@@ -16,25 +16,25 @@ impl Actor for Hover {
 	fn act(cx: &mut Ctx, form: Self::Form) -> Result<Data> {
 		let tab = tab!(cx);
 
-		// Parent should always track CWD
+		// Родительский каталог всегда должен соответствовать текущему каталогу
 		if let Some(p) = &mut tab.parent {
 			render!(p.repos(Some(tab.current.url.key())));
 		}
 
-		// Repos CWD
+		// Вернуть текущий каталог
 		render!(tab.current.repos(form.key.as_ref().map(Into::into)));
 
-		// Turn on tracing
+		// Включить отслеживание
 		if let (Some(h), Some(key)) = (tab.hovered(), form.key)
 			&& h.key() == key
 		{
-			// `hover(Some)` occurs after user actions, such as create, rename, reveal, etc.
-			// At this point, it's intuitive to track the entry regardless.
+			// `hover(Some)` вызывается после действий пользователя: создания, переименования, отображения файла и других.
+			// В этот момент логично отслеживать выбранный элемент в любом случае.
 			tab.current.trace = Some(key.clone());
 			cx.tasks.scheduler.behavior.reset();
 		}
 
-		// Publish through DDS
+		// Опубликовать через DDS
 		let tab = tab!(cx);
 		log_if_err!(Pubsub::pub_after_hover(tab.id, tab.hovered_url()));
 		succ!();

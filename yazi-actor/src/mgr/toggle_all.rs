@@ -40,8 +40,8 @@ impl Actor for ToggleAll {
 
 		if warn {
 			NotifyProxy::push_warn(
-				"Toggle all",
-				"Some files cannot be selected due to path nesting conflict.",
+				"Изменение выделения всех файлов",
+				"Некоторые файлы нельзя выделить из-за конфликта вложенности путей.",
 			);
 		}
 		succ!();

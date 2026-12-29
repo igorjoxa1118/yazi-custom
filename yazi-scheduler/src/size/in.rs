@@ -21,5 +21,5 @@ impl TaskIn for SizeIn {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Size '{}'", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Подсчёт размера: {}", self.target.display()).into() }
 }

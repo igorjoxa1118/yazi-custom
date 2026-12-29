@@ -57,5 +57,5 @@ impl TaskIn for PreloadInPreload {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Run preloader '{}'", self.preloader.name).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Запуск предзагрузчика: {}", self.preloader.name).into() }
 }

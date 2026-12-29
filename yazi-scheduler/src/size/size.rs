@@ -35,7 +35,7 @@ impl Size {
 			}
 
 			let Some((trail, _)) = buf[0].0.pair() else { return };
-			// FIXME: use PathBufDyn instead of UrlBuf in SizeIn
+			// FIXME: использовать PathBufDyn вместо UrlBuf в SizeIn
 			FilesOp::Size(
 				trail.into(),
 				HashMap::from_iter(buf.into_iter().map(|(u, s)| (u.key().into(), s))),

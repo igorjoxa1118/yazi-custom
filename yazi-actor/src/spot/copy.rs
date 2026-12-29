@@ -25,7 +25,7 @@ impl Actor for Copy {
 				s = cell.to_string();
 			}
 			"line" => {
-				// TODO
+				// TODO: удалить или реализовать
 			}
 			_ => {}
 		}

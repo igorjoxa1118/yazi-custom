@@ -91,7 +91,7 @@ where
 	Ok(keys)
 }
 
-// --- Matcher
+// --- Сопоставление
 #[derive(Default)]
 pub struct ChordMatcher {
 	id:  Id,
@@ -129,7 +129,7 @@ impl FromLua for ChordMatcher {
 	}
 }
 
-// --- Iter
+// --- Итератор
 #[derive(Default)]
 pub struct ChordIter {
 	pub(crate) chords:  Arc<Vec<ChordArc>>,

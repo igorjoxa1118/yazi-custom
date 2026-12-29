@@ -92,8 +92,8 @@ impl Step {
 				let Some(count) = end.checked_sub(offset + 1) else { return 0 };
 				let scrolloff = scrolloff.min(count / 2);
 
-				// Clamp relative position in window to not reach into any scrolloff region.
-				// Still allow reaching the real list start and end if already visible.
+				// Ограничить относительную позицию в окне, чтобы курсор не попадал в защитную область прокрутки.
+				// При этом разрешить переход к фактическому началу и концу списка, если они уже видны.
 				let target = offset.saturating_add_signed(n as isize * count as isize / 100);
 				let min = if offset == 0 { 0 } else { offset + scrolloff };
 				let max = end - 1 - if end == len { 0 } else { scrolloff };

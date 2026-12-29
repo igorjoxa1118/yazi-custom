@@ -30,15 +30,15 @@ impl InputSnaps {
 			return false;
 		}
 
-		// Sync *current* cursor position to the *last* version:
-		// 		Save offset/cursor/ect. of the *current* as the last version,
-		// 		while keeping the *last* value unchanged.
+		// Синхронизировать позицию курсора *текущей* версии с *предыдущей*:
+		// 		Сохранить смещение, позицию курсора и другие параметры *текущей* версии как предыдущую,
+		// 		не изменяя при этом значение *предыдущей* версии.
 		let value = mem::take(&mut self.versions[self.idx].value);
 		self.versions[self.idx] = self.current.clone();
 		self.versions[self.idx].value = value;
 		self.versions[self.idx].resize(limit);
 
-		// If the *current* value is the same as the *last* version
+		// Если значение *текущей* версии совпадает со значением *предыдущей*
 		if self.versions[self.idx].value == self.current.value {
 			return false;
 		}

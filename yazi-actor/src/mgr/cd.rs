@@ -31,21 +31,21 @@ impl Actor for Cd {
 			succ!();
 		}
 
-		// Stash first so it's possible to access the original cwd in hooks
+		// Сначала сохранить исходный каталог, чтобы обработчики могли к нему обратиться
 		act!(mgr:stash, cx, &form).ok();
 
-		// Take parent to history
+		// Добавить родительский каталог в историю
 		let tab = cx.tab_mut();
 		if let Some(t) = tab.parent.take() {
 			tab.history.insert(t);
 		}
 
-		// Current
+		// Текущий каталог
 		let rep = tab.history.remove_or(&form.target);
 		let rep = mem::replace(&mut tab.current, rep);
 		tab.history.insert(rep);
 
-		// Parent
+		// Родительский каталог
 		if let Some(parent) = form.target.parent() {
 			tab.parent = Some(tab.history.remove_or(parent));
 		}

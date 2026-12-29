@@ -29,12 +29,12 @@ impl Actor for BulkRename {
 
 	fn act(cx: &mut Ctx, _: Self::Form) -> Result<Data> {
 		let Some(opener) = Self::opener() else {
-			succ!(NotifyProxy::push_warn("Bulk rename", "No text opener found"));
+			succ!(NotifyProxy::push_warn("Массовое переименование", "Не найден редактор текста"));
 		};
 
 		let selected: Vec<_> = cx.tab().selected_or_hovered_urls().cloned().collect();
 		if selected.is_empty() {
-			succ!(NotifyProxy::push_warn("Bulk rename", "No files selected"));
+			succ!(NotifyProxy::push_warn("Массовое переименование", "Файлы не выбраны"));
 		}
 
 		let root = max_common_root(&selected);
@@ -118,18 +118,18 @@ impl BulkRename {
 			let (Ok(old), Ok(new)) =
 				(Self::replace_url(&selected[o.0], root, &o), Self::replace_url(&selected[n.0], root, &n))
 			else {
-				failed.push((o, n, anyhow!("Invalid new or old file name")));
+				failed.push((o, n, anyhow!("Некорректное старое или новое имя файла")));
 				continue;
 			};
 
 			if maybe_exists(&new).await && !engine::must_identical(&old, &new).await {
-				failed.push((o, n, anyhow!("Destination already exists")));
+				failed.push((o, n, anyhow!("Файл назначения уже существует")));
 			} else if let Err(e) = engine::rename(&old, &new).await {
 				failed.push((o, n, e.into()));
 			} else if let Ok(f) = engine::file(new).await {
 				succeeded.insert(old, f);
 			} else {
-				failed.push((o, n, anyhow!("Failed to retrieve file info")));
+				failed.push((o, n, anyhow!("Не удалось получить сведения о файле")));
 			}
 		}
 
@@ -167,7 +167,7 @@ impl BulkRename {
 			for (old, new) in todo {
 				writeln!(w, "{} -> {}", old.display(), new.display())?;
 			}
-			write!(w, "Continue to rename? (y/N): ")?;
+			write!(w, "Продолжить переименование? (y/N): ")?;
 			w.flush()?;
 		}
 
@@ -180,11 +180,11 @@ impl BulkRename {
 		let mut stdout = TTY.lockout();
 		writeln!(stdout, "{}", EraseDisplay::All)?;
 
-		writeln!(stdout, "Failed to rename:")?;
+		writeln!(stdout, "Не удалось переименовать:")?;
 		for (old, new, err) in failed {
 			writeln!(stdout, "{} -> {}: {err}", old.display(), new.display())?;
 		}
-		writeln!(stdout, "\nPress ENTER to exit")?;
+		writeln!(stdout, "\nНажмите ENTER для выхода")?;
 
 		stdout.flush()?;
 		TTY.reader().read_exact(&mut [0])?;
@@ -205,11 +205,11 @@ impl BulkRename {
 
 		let mut sorted = Vec::with_capacity(old.len());
 		while !todos.is_empty() {
-			// Paths that are non-incomes and don't need to be prioritized in this round
+			// Пути, которые не являются входными данными и не требуют приоритета на этом этапе
 			let mut outcomes: Vec<_> = incomes.iter().filter(|&(_, b)| !b).map(|(&t, _)| t).collect();
 			outcomes.sort_unstable_by(|a, b| orders[b].cmp(&orders[a]));
 
-			// If there're no outcomes, it means there are cycles in the renaming
+			// Если результатов нет, значит, в последовательности переименования есть циклы
 			if outcomes.is_empty() {
 				let mut remain: Vec<_> = todos.into_iter().map(|(o, n)| (o.clone(), n)).collect();
 				remain.sort_unstable_by(|(a, _), (b, _)| orders[a].cmp(&orders[b]));
@@ -230,7 +230,7 @@ impl BulkRename {
 	}
 }
 
-// --- Tuple
+// --- Кортеж
 #[derive(Clone, Debug)]
 struct Tuple(usize, StrandBuf);
 
@@ -258,7 +258,7 @@ impl Tuple {
 	fn new(index: usize, inner: impl Into<StrandBuf>) -> Self { Self(index, inner.into()) }
 }
 
-// --- Tests
+// --- Тесты
 #[cfg(test)]
 mod tests {
 	use super::*;

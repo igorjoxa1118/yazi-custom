@@ -29,8 +29,8 @@ function M:entry()
 
 	if st.empty then
 		return ya.notify {
-			title = "Zoxide",
-			content = "No directory history found, check Zoxide's doc to set it up and restart Yazi.",
+			title = "История каталогов (zoxide)",
+			content = "История каталогов пуста. Ознакомьтесь с документацией zoxide, настройте его и перезапустите Yazi.",
 			timeout = 5,
 			level = "error",
 		}
@@ -41,7 +41,7 @@ function M:entry()
 	permit:drop()
 
 	if not target then
-		ya.notify { title = "Zoxide", content = tostring(err), timeout = 5, level = "error" }
+		ya.notify { title = "История каталогов (zoxide)", content = tostring(err), timeout = 5, level = "error" }
 	elseif target ~= "" then
 		ya.emit("cd", { target, raw = true })
 	end
@@ -50,23 +50,23 @@ end
 function M.options()
 	-- https://github.com/ajeetdsouza/zoxide/blob/main/src/cmd/query.rs#L92
 	local default = {
-		-- Search mode
+		-- Режим поиска
 		"--exact",
-		-- Search result
+		-- Результаты поиска
 		"--no-sort",
-		-- Interface
+		-- Управление интерфейсом
 		"--bind=ctrl-z:ignore,btab:up,tab:down",
 		"--cycle",
 		"--keep-right",
-		-- Layout
+		-- Расположение элементов
 		"--layout=reverse",
 		"--height=100%",
 		"--border",
 		"--scrollbar=▌",
 		"--info=inline",
-		-- Display
+		-- Отображение
 		"--tabstop=1",
-		-- Scripting
+		-- Режим выполнения сценариев
 		"--exit-0",
 	}
 
@@ -114,14 +114,14 @@ function M.run_with(cwd)
 		:spawn()
 
 	if not child then
-		return nil, Err("Failed to start `zoxide`, error: %s", err)
+		return nil, Err("Не удалось запустить `zoxide`: %s", err)
 	end
 
 	local output, err = child:wait_with_output()
 	if not output then
-		return nil, Err("Cannot read `zoxide` output, error: %s", err)
+		return nil, Err("Не удалось прочитать вывод `zoxide`: %s", err)
 	elseif not output.status.success and output.status.code ~= 130 then
-		return nil, Err("`zoxide` exited with code %s: %s", output.status.code, output.stderr:gsub("^zoxide:%s*", ""))
+		return nil, Err("`zoxide` завершился с кодом %s: %s", output.status.code, output.stderr:gsub("^zoxide:%s*", ""))
 	end
 	return output.stdout:gsub("\n$", ""), nil
 end

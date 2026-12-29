@@ -32,7 +32,7 @@ impl Actor for Plugin {
 		tokio::spawn(async move {
 			match LOADER.ensure(&opt.name, |_| ()).await {
 				Ok(()) => AppProxy::plugin_do(opt),
-				Err(e) => NotifyProxy::push_error("Plugin load failed", e.to_string()),
+				Err(e) => NotifyProxy::push_error("Не удалось загрузить плагин", e.to_string()),
 			}
 		});
 		succ!();

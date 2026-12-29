@@ -7,15 +7,15 @@ pub trait Scrollable {
 	fn cursor_mut(&mut self) -> &mut usize;
 	fn offset_mut(&mut self) -> &mut usize;
 
-	/// End of the visible window (exclusive)
+	/// Конец видимой области (не включая эту позицию)
 	fn visible_end(&mut self) -> usize { self.total().min(*self.offset_mut() + self.limit()) }
 
-	/// Cursor is past the bottom safe zone
+	/// Курсор находится ниже нижней безопасной области
 	fn needs_scroll_down(&mut self, cursor: usize) -> bool {
 		cursor >= self.visible_end().saturating_sub(self.scrolloff())
 	}
 
-	/// Cursor is in the top scrolloff zone
+	/// Курсор находится в верхней области прокрутки
 	fn needs_scroll_up(&mut self, cursor: usize) -> bool {
 		cursor < *self.offset_mut() + self.scrolloff()
 	}

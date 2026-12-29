@@ -20,12 +20,12 @@ end
 function M:init(job)
 	local from = job.args[1] and Url(job.args[1])
 	if not from then
-		fail("No URL provided")
+		fail("Не указан URL")
 	end
 
 	local to = job.args[2] ~= "" and Url(job.args[2]) or from.parent
 	if not to then
-		fail("Failed to determine target directory for '%s'", from)
+		fail("Не удалось определить целевой каталог для «%s»", from)
 	end
 
 	self.job = { id = job.id, from = from, to = to }
@@ -40,12 +40,12 @@ function M:entry(job)
 		if not retry then
 			break
 		elseif not job.args.noisy then
-			fail("'%s' is password-protected, please extract it individually and enter the password", self.job.from)
+			fail("Архив «%s» защищён паролем. Распакуйте его отдельно и введите пароль", self.job.from)
 		end
 
 		local value, event = ya.input {
 			pos = { "top-center", y = 2, w = 50 },
-			title = string.format('Password for "%s":', self.job.from.name),
+			title = string.format('Пароль для «%s»:', self.job.from.name),
 			obscure = true,
 		}
 		if event == 1 then
@@ -64,26 +64,26 @@ function M:try_with(pwd)
 	local from, to = self.job.from, self.job.to
 	local tmp = fs.unique("dir", to:join(self.tmp_name(from)))
 	if not tmp then
-		fail("Failed to determine a temporary directory for %s", from)
+		fail("Не удалось определить временный каталог для %s", from)
 	end
 
 	local archive = require("archive")
 	local child, err = archive.spawn_7z { "x", "-aou", "-sccUTF-8", "-p" .. pwd, "-o" .. tostring(tmp), tostring(from) }
 	if not child then
-		fail("Failed to start either `7zz` or `7z`, error: " .. err)
+		fail("Не удалось запустить ни `7zz`, ни `7z`: " .. err)
 	end
 
 	local output, err = child:wait_with_output()
 	if output and output.status.code == 2 and archive.is_encrypted(output.stderr) then
 		fs.remove("dir_all", tmp)
-		return nil, true -- Need to retry
+		return nil, true -- Требуется повторить попытку
 	end
 
 	local target = self:tidy(tmp)
 	if not output then
-		fail("7zip failed to output when extracting '%s', error: %s", from, err)
+		fail("7-Zip не смог выполнить распаковку «%s»: %s", from, err)
 	elseif output.status.code ~= 0 then
-		fail("7zip exited with error code %s when extracting '%s':\n%s", output.status.code, from, output.stderr)
+		fail("7-Zip завершился с кодом ошибки %s при распаковке «%s»:\n%s", output.status.code, from, output.stderr)
 	else
 		return target, false
 	end
@@ -93,10 +93,10 @@ function M:tidy(tmp)
 	local from, to = self.job.from, self.job.to
 	local outs = fs.read_dir(tmp, { limit = 2 })
 	if not outs then
-		fail("Failed to read the temporary directory '%s' when extracting '%s'", tmp, from)
+		fail("Не удалось прочитать временный каталог «%s» при распаковке «%s»", tmp, from)
 	elseif #outs == 0 then
 		fs.remove("dir", tmp)
-		fail("No files extracted from '%s'", from)
+		fail("Из архива «%s» не удалось извлечь файлы", from)
 	end
 
 	local only = #outs == 1 and outs[1]
@@ -110,13 +110,13 @@ function M:tidy(tmp)
 	local target = to:join(only and only.name or self.trim_ext(from.name))
 	target = fs.unique(only and not only.cha.is_dir and "file" or "dir", target)
 	if not target then
-		fail("Failed to determine a target for '%s'", from)
+		fail("Не удалось определить место назначения для «%s»", from)
 	end
 
 	if only and not fs.rename(only.url, target) then
-		fail('Failed to move "%s" to "%s"', only.url, target)
+		fail('Не удалось переместить «%s» в «%s»', only.url, target)
 	elseif not only and not fs.rename(tmp, target) then
-		fail('Failed to move "%s" to "%s"', tmp, target)
+		fail('Не удалось переместить «%s» в «%s»', tmp, target)
 	end
 
 	fs.remove("dir", tmp)

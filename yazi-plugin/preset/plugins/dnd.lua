@@ -19,7 +19,7 @@ function M.offer_uri_list()
 		return false
 	end
 
-	local icon = string.format("%d selected file(s)", #list)
+	local icon = string.format("Выбрано файлов: %d", #list)
 	rt.tty:queue("AgreeDrag", { type = "either", mimes = { "text/uri-list" } })
 	rt.tty:queue("PresentDrag", { idx = 0, data = table.concat(list, "\r\n") })
 	rt.tty:queue("PresentDragIcon", { format = 0, opacity = 0, width = 6, height = 4, data = icon })
@@ -61,7 +61,7 @@ function M.drop_http_url(url)
 	local to = cx.active.current.cwd:join(name)
 
 	ya.async(function()
-		local task = ya.task("custom", { pool = "plugin", scope = rt.scope() }):name("Drop " .. name):spawn()
+		local task = ya.task("custom", { pool = "plugin", scope = rt.scope() }):name("Загрузка: " .. name):spawn()
 		if not task:acquire() then
 			return
 		end
@@ -70,7 +70,7 @@ function M.drop_http_url(url)
 		if not resp then
 			return task:fail(tostring(err))
 		elseif resp.status < 200 or resp.status >= 300 then
-			return task:fail("HTTP " .. resp.status .. " while downloading " .. url)
+			return task:fail("Ошибка HTTP " .. resp.status .. " при загрузке " .. url)
 		end
 
 		local uni, err = fs.unique("file", to)
@@ -98,7 +98,7 @@ function M.drop_data_uri(uri)
 	local to = cx.active.current.cwd:join(date() .. "." .. ext)
 
 	ya.async(function()
-		local task = ya.task("custom", { pool = "plugin", scope = rt.scope() }):name("Drop data"):spawn()
+		local task = ya.task("custom", { pool = "plugin", scope = rt.scope() }):name("Загрузка данных"):spawn()
 		if not task:acquire() then
 			return
 		end
@@ -129,7 +129,7 @@ end
 function M.drop_png(data)
 	local to = cx.active.current.cwd:join(date() .. ".png")
 	ya.async(function()
-		local task = ya.task("custom", { pool = "plugin", scope = rt.scope() }):name("Drop image"):spawn()
+		local task = ya.task("custom", { pool = "plugin", scope = rt.scope() }):name("Загрузка изображения"):spawn()
 		if not task:acquire() then
 			return
 		end

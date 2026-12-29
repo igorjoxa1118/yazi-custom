@@ -2,7 +2,7 @@ use crate::{Task, custom::CustomOut, fetch::FetchOutFetch, file::{FileOutCopy, F
 
 #[derive(Debug)]
 pub(super) enum TaskOut {
-	// File
+	// Файловые операции
 	FileCopy(FileOutCopy),
 	FileCopyDo(FileOutCopyDo),
 	FileMove(FileOutMove),
@@ -17,21 +17,21 @@ pub(super) enum TaskOut {
 	FileDownloadDo(FileOutDownloadDo),
 	FileUpload(FileOutUpload),
 	FileUploadDo(FileOutUploadDo),
-	// Plugin
+	// Плагины
 	PluginEntry(PluginOutEntry),
-	// Fetch
+	// Получение данных
 	Fetch(FetchOutFetch),
-	// Preload
+	// Предзагрузка
 	Preload(PreloadOut),
-	// Size
+	// Подсчёт размера
 	Size(SizeOut),
-	// Process
+	// Процессы
 	ProcessBlock(ProcessOutBlock),
 	ProcessOrphan(ProcessOutOrphan),
 	ProcessBg(ProcessOutBg),
-	// Custom
+	// Пользовательские задачи
 	Custom(CustomOut),
-	// Hook
+	// Обработчики
 	HookCopy(HookInOutCopy),
 	HookMove(HookInOutMove),
 	HookLink(HookInOutLink),
@@ -39,28 +39,28 @@ pub(super) enum TaskOut {
 }
 
 impl_from_out! {
-	// File
+	// Файловые операции
 	FileCopy(FileOutCopy), FileCopyDo(FileOutCopyDo), FileMove(FileOutMove), FileMoveDo(FileOutMoveDo), FileLink(FileOutLink), FileHardlink(FileOutHardlink), FileHardlinkDo(FileOutHardlinkDo), FileDelete(FileOutDelete), FileDeleteDo(FileOutDeleteDo), FileTrash(FileOutTrash), FileDownload(FileOutDownload), FileDownloadDo(FileOutDownloadDo), FileUpload(FileOutUpload), FileUploadDo(FileOutUploadDo),
-	// Plugin
+	// Плагины
 	PluginEntry(PluginOutEntry),
-	// Fetch
+	// Получение данных
 	Fetch(FetchOutFetch),
-	// Preload
+	// Предзагрузка
 	Preload(PreloadOut),
-	// Size
+	// Подсчёт размера
 	Size(SizeOut),
-	// Process
+	// Процессы
 	ProcessBlock(ProcessOutBlock), ProcessOrphan(ProcessOutOrphan), ProcessBg(ProcessOutBg),
-	// Custom
+	// Пользовательские задачи
 	Custom(CustomOut),
-	// Hook
+	// Обработчики
 	HookCopy(HookInOutCopy), HookMove(HookInOutMove), HookLink(HookInOutLink), HookHardlink(HookInOutHardlink),
 }
 
 impl TaskOut {
 	pub(crate) fn reduce(self, task: &mut Task) {
 		match self {
-			// File
+			// Файловые операции
 			Self::FileCopy(out) => out.reduce(task),
 			Self::FileCopyDo(out) => out.reduce(task),
 			Self::FileMove(out) => out.reduce(task),
@@ -75,19 +75,19 @@ impl TaskOut {
 			Self::FileDownloadDo(out) => out.reduce(task),
 			Self::FileUpload(out) => out.reduce(task),
 			Self::FileUploadDo(out) => out.reduce(task),
-			// Plugin
+			// Плагины
 			Self::PluginEntry(out) => out.reduce(task),
-			// Prework
+			// Подготовительный этап
 			Self::Fetch(out) => out.reduce(task),
 			Self::Preload(out) => out.reduce(task),
 			Self::Size(out) => out.reduce(task),
-			// Process
+			// Процессы
 			Self::ProcessBlock(out) => out.reduce(task),
 			Self::ProcessOrphan(out) => out.reduce(task),
 			Self::ProcessBg(out) => out.reduce(task),
-			// Custom
+			// Пользовательские задачи
 			Self::Custom(out) => out.reduce(task),
-			// Hook
+			// Обработчики
 			Self::HookCopy(out) => out.reduce(task),
 			Self::HookMove(out) => out.reduce(task),
 			Self::HookLink(out) => out.reduce(task),

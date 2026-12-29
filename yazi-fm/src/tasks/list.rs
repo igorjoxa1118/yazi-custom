@@ -15,8 +15,8 @@ impl<'a> List<'a> {
 
 impl Widget for List<'_> {
 	fn render(self, area: Rect, buf: &mut Buffer) {
-		if let Err(e) = Renderer::new(self.core, "Tasks").render(area, buf) {
-			error!("Failed to redraw the `Tasks` component:\n{e}");
+		if let Err(e) = Renderer::new(self.core, "Задачи").render(area, buf) {
+			error!("Не удалось перерисовать компонент `Tasks`:\n{e}");
 		}
 	}
 }

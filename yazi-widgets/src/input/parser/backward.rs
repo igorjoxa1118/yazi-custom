@@ -14,7 +14,7 @@ impl TryFrom<ActionCow> for BackwardOpt {
 	type Error = anyhow::Error;
 
 	fn try_from(a: ActionCow) -> Result<Self, Self::Error> {
-		// TODO: remove
+		// TODO: удалить
 		if a.bool("far") {
 			static WARNED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 			if !WARNED.swap(true, std::sync::atomic::Ordering::Relaxed) {

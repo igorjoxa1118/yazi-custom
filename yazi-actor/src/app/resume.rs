@@ -19,8 +19,8 @@ impl Actor for Resume {
 		drop(cx.term.take());
 		*cx.term = Some(Raterm::start()?);
 
-		// While the app resumes, it's possible that the terminal size has changed.
-		// We need to trigger a resize, and render the UI based on the resized area.
+		// Пока приложение возобновляет работу, размер терминала мог измениться.
+		// Необходимо запустить обработку изменения размера и отрисовать интерфейс с учётом новой области.
 		act!(app:resize, cx, form.reflow)?;
 
 		act!(app:title, cx).ok();

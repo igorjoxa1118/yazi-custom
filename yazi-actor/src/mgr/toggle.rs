@@ -27,8 +27,8 @@ impl Actor for Toggle {
 
 		if !b {
 			NotifyProxy::push_warn(
-				"Toggle",
-				"This file cannot be selected, due to path nesting conflict.",
+				"Изменение выделения",
+				"Этот файл нельзя выделить из-за конфликта вложенности путей.",
 			);
 		}
 		succ!();

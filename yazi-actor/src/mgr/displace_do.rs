@@ -25,7 +25,7 @@ impl Actor for DisplaceDo {
 		};
 
 		if !to.is_absolute() {
-			bail!("Target URL must be absolute");
+			bail!("URL назначения должен быть абсолютным");
 		} else if let Some(hovered) = cx.hovered()
 			&& let Ok(url) = to.try_join(hovered.urn())
 		{

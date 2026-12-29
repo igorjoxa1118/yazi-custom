@@ -30,11 +30,11 @@ pub struct Theme {
 	pub tasks:     Tasks,
 	pub help:      Help,
 
-	// File-specific styles
+	// Стили для отдельных типов файлов
 	pub filetype: Filetype,
 	pub icon:     Icon,
 
-	// User-defined custom sections
+	// Пользовательские разделы настроек
 	#[serde(flatten, default)]
 	pub custom: Custom,
 }
@@ -46,7 +46,7 @@ impl Theme {
 			.with_context(|| format!("Failed to read theme {p:?}"))
 	}
 
-	// FIXME: remove
+	// FIXME: удалить
 	pub(crate) fn reshape(mut self, light: bool) -> Result<Self> {
 		if let Some(p) = self.flavor.syntect_path(light) {
 			self.mgr.syntect_theme = p.into_pointee();
@@ -67,30 +67,30 @@ pub struct App {
 pub struct Mgr {
 	pub cwd: SyncCell<StyleFlat>,
 
-	// Find
+	// Поиск
 	pub find_keyword:  SyncCell<StyleFlat>,
 	pub find_position: SyncCell<StyleFlat>,
 
-	// Symlink
+	// Символическая ссылка
 	pub symlink_target: SyncCell<StyleFlat>,
 
-	// Marker
+	// Маркер
 	pub marker_copied:   SyncCell<StyleFlat>,
 	pub marker_cut:      SyncCell<StyleFlat>,
 	pub marker_marked:   SyncCell<StyleFlat>,
 	pub marker_selected: SyncCell<StyleFlat>,
 	pub marker_symbol:   ArcSwap<String>,
 
-	// Count
+	// Счётчик
 	pub count_copied:   SyncCell<StyleFlat>,
 	pub count_cut:      SyncCell<StyleFlat>,
 	pub count_selected: SyncCell<StyleFlat>,
 
-	// Border
+	// Рамка
 	pub border_symbol: ArcSwap<String>,
 	pub border_style:  SyncCell<StyleFlat>,
 
-	// Highlighting
+	// Подсветка
 	#[serde(deserialize_with = "deserialize_syntect_theme")]
 	pub syntect_theme: ArcSwap<PathBuf>,
 }
@@ -146,14 +146,14 @@ pub struct Status {
 	pub sep_left:  ArcSwap<StatusSep>,
 	pub sep_right: ArcSwap<StatusSep>,
 
-	// Permissions
+	// Права доступа
 	pub perm_sep:   SyncCell<StyleFlat>,
 	pub perm_type:  SyncCell<StyleFlat>,
 	pub perm_read:  SyncCell<StyleFlat>,
 	pub perm_write: SyncCell<StyleFlat>,
 	pub perm_exec:  SyncCell<StyleFlat>,
 
-	// Progress
+	// Ход выполнения
 	pub progress_label:  SyncCell<StyleFlat>,
 	pub progress_normal: SyncCell<StyleFlat>,
 	pub progress_error:  SyncCell<StyleFlat>,
@@ -278,7 +278,7 @@ where
 	let mut path = PathBuf::deserialize(deserializer)?;
 	if !path.as_os_str().is_empty() {
 		path = sanitize_path(path).ok_or_else(|| {
-			de::Error::custom("syntect_theme must be either empty or an absolute path.")
+			de::Error::custom("syntect_theme должен быть пустым или содержать абсолютный путь.")
 		})?;
 	}
 
@@ -293,6 +293,6 @@ where
 	if (1..=3).contains(&cols) {
 		Ok(SyncCell::new(cols))
 	} else {
-		Err(de::Error::custom("cols must be between 1 and 3"))
+		Err(de::Error::custom("cols должен иметь значение от 1 до 3"))
 	}
 }

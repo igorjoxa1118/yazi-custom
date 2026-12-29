@@ -59,7 +59,7 @@ impl Show {
 					return ControlFlow::Break((exact, fuzzy));
 				}
 			} else if fuzzy.len() < LIMIT - exact.len() && item.name.contains(word) {
-				// Here we don't break the control flow, since we want more exact matching.
+				// Здесь мы не прерываем выполнение, поскольку хотим получить более точное совпадение.
 				fuzzy.push(item)
 			}
 			ControlFlow::Continue((exact, fuzzy))

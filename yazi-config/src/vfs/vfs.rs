@@ -22,19 +22,19 @@ impl Vfs {
 		P: TryFrom<&'static Service, Error = &'static str>,
 	{
 		let Some(value) = VFS.authorities.service(&auth.scheme, &auth.domain) else {
-			return Err(io::Error::other(format!("No such VFS service: {auth}")));
+			return Err(io::Error::other(format!("Служба виртуальной файловой системы не найдена: {auth}")));
 		};
 
 		match value.try_into() {
 			Ok(p) => Ok(p),
-			Err(e) => Err(io::Error::other(format!("VFS service `{auth}` has wrong kind: {e}"))),
+			Err(e) => Err(io::Error::other(format!("Служба виртуальной файловой системы `{auth}` имеет неверный тип: {e}"))),
 		}
 	}
 
 	pub(crate) fn read() -> Result<String> {
 		let p = Xdg::config_dir().join("vfs.toml");
 		ok_or_not_found(std::fs::read_to_string(&p))
-			.with_context(|| format!("Failed to read config {p:?}"))
+			.with_context(|| format!("Не удалось прочитать файл конфигурации {p:?}"))
 	}
 }
 

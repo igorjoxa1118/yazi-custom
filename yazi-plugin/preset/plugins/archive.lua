@@ -68,13 +68,13 @@ function M.spawn_7z(args)
 
 	local child = try("7zz") or try("7z")
 	if not child then
-		return ya.err("Failed to start either `7zz` or `7z`, error: " .. last_err)
+		return ya.err("Не удалось запустить ни `7zz`, ни `7z`: " .. last_err)
 	end
 	return child, last_err
 end
 
--- Spawn a 7z instance which pipes a "7z {src_args}" into a "7z {dst_args}"
--- Used for previewing compressed tarballs, by doing "7z x -so .. | 7z l -si .."
+-- Запускает экземпляр 7z, передающий вывод через канал в другой экземпляр. "7z {src_args}" into a "7z {dst_args}"
+-- Используется для предпросмотра сжатых TAR-архивов. "7z x -so .. | 7z l -si .."
 function M.spawn_7z_piped(src_args, dst_args)
 	local last_err = nil
 	local try = function(name)
@@ -96,12 +96,12 @@ function M.spawn_7z_piped(src_args, dst_args)
 		src, dst = try("7z")
 	end
 	if not dst then
-		return ya.err("Failed to start either `7zz` or `7z`, error: " .. last_err)
+		return ya.err("Не удалось запустить ни `7zz`, ни `7z`: " .. last_err)
 	end
 	return src, dst, last_err
 end
 
----List items in an archive
+---Получает список элементов архива
 ---@param args table
 ---@param skip integer
 ---@param limit integer
@@ -110,7 +110,7 @@ end
 function M.list_archive(args, skip, limit)
 	local child = M.spawn_7z { "l", "-ba", "-slt", "-sccUTF-8", "-xr!__MACOSX", table.unpack(args) }
 	if not child then
-		return {}, Err("Failed to start either `7zz` or `7z`. Do you have 7-zip installed?")
+		return {}, Err("Не удалось запустить ни `7zz`, ни `7z`. Установлен ли 7-Zip?")
 	end
 
 	local items, err = M.parse_7z_slt(child, skip, limit)
@@ -119,7 +119,7 @@ function M.list_archive(args, skip, limit)
 	return items, err
 end
 
----List items in a compressed tarball
+---Получает список элементов сжатого TAR-архива
 ---@param args table
 ---@param skip integer
 ---@param limit integer
@@ -131,7 +131,7 @@ function M.list_compressed_tar(args, skip, limit)
 		{ "l", "-ba", "-slt", "-ttar", "-sccUTF-8", "-xr!__MACOSX", "-si" }
 	)
 	if not dst then
-		return {}, Err("Failed to start either `7zz` or `7z`. Do you have 7-zip installed?")
+		return {}, Err("Не удалось запустить ни `7zz`, ни `7z`. Установлен ли 7-Zip?")
 	end
 
 	local items, err = M.parse_7z_slt(dst, skip, limit)
@@ -144,8 +144,8 @@ end
 ---@param path Path
 ---@return table?
 function M.list_if_only_one(path)
-	-- For certain compressed tarballs (e.g. .tar.xz),
-	-- 7-zip doesn't print a .tar item if -slt is specified, so we are not doing that here
+	-- Для некоторых сжатых TAR-архивов (например, .tar.xz)
+	-- 7-Zip не выводит элемент .tar при использовании -slt, поэтому здесь этот параметр не используется
 	local child = M.spawn_7z { "l", "-ba", "-sccUTF-8", "-p", tostring(path) }
 	if not child then
 		return
@@ -173,7 +173,7 @@ function M.list_if_only_one(path)
 	end
 end
 
----List metadata of an archive
+---Получает метаданные архива
 ---@param args table
 ---@return string? type
 ---@return integer code
@@ -242,8 +242,8 @@ function M.should_decompress_tar(file, item)
 	end
 end
 
--- Parse the output of a "7z l -slt" command.
--- The caller is responsible for killing the child process right after the execution of this function
+-- Разбирает результат выполнения команды "7z l -slt".
+-- Вызывающая сторона должна завершить дочерний процесс сразу после выполнения этой функции.
 ---@param child Child
 ---@param skip integer
 ---@param limit integer
@@ -255,7 +255,7 @@ function M.parse_7z_slt(child, skip, limit)
 	repeat
 		local next, event = child:read_line()
 		if event == 1 and M.is_encrypted(next) then
-			err = Err("File list of the archive is encrypted")
+			err = Err("Список файлов архива зашифрован")
 			break
 		elseif event == 1 then
 			stderr[#stderr + 1] = next
@@ -301,12 +301,12 @@ function M.parse_7z_slt(child, skip, limit)
 	end
 
 	if #stderr ~= 0 then
-		err = Err("7-zip errored out while listing items, stderr: %s", table.concat(stderr, "\n"))
+		err = Err("Ошибка 7-Zip при получении списка файлов, stderr: %s", table.concat(stderr, "\n"))
 	end
 	return items, err
 end
 
----Convert a flat list of items into a tree structure
+---Преобразует плоский список элементов в древовидную структуру
 ---@param items table
 ---@param tops Path[]
 ---@param parents table<string, boolean>

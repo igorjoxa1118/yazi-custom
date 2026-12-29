@@ -53,7 +53,7 @@ impl WhichSorter {
 			if self.reverse { ordering.reverse() } else { ordering }
 		});
 
-		// TODO: remove the `mem::take` since that involves Arc atomics refcount changes
+		// TODO: убрать `mem::take`, поскольку это приводит к изменению счётчика ссылок атомарного Arc
 		*items = indices.into_iter().map(|i| mem::take(&mut items[i])).collect();
 	}
 }

@@ -96,7 +96,7 @@ impl TaskIn for HookInOutCopy {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Hook: copy {} to {}", self.from.display(), self.to.display()).into()
+		format!("Обработчик: копирование {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -134,7 +134,7 @@ impl TaskIn for HookInOutMove {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Hook: move {} to {}", self.from.display(), self.to.display()).into()
+		format!("Обработчик: перемещение {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -170,7 +170,7 @@ impl TaskIn for HookInDelete {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Hook: delete {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Обработчик: удаление {}", self.target.display()).into() }
 }
 
 impl HookInDelete {
@@ -199,7 +199,7 @@ impl TaskIn for HookInTrash {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Hook: trash {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Обработчик: перемещение в корзину {}", self.target.display()).into() }
 }
 
 impl HookInTrash {
@@ -231,7 +231,7 @@ impl TaskIn for HookInOutLink {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Hook: link {} to {}", self.from.display(), self.to.display()).into()
+		format!("Обработчик: создание символической ссылки {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -270,7 +270,7 @@ impl TaskIn for HookInOutHardlink {
 	}
 
 	fn title(&self) -> Cow<'_, str> {
-		format!("Hook: hardlink {} to {}", self.from.display(), self.to.display()).into()
+		format!("Обработчик: создание жёсткой ссылки {} → {}", self.from.display(), self.to.display()).into()
 	}
 }
 
@@ -306,7 +306,7 @@ impl TaskIn for HookInDownload {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Hook: download {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Обработчик: загрузка {}", self.target.display()).into() }
 }
 
 impl HookInDownload {
@@ -335,7 +335,7 @@ impl TaskIn for HookInUpload {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Hook: upload {}", self.target.display()).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Обработчик: выгрузка {}", self.target.display()).into() }
 }
 
 impl HookInUpload {
@@ -366,7 +366,7 @@ impl TaskIn for HookInPreload {
 		self
 	}
 
-	fn title(&self) -> Cow<'_, str> { format!("Hook: run {}-th preloader", self.idx).into() }
+	fn title(&self) -> Cow<'_, str> { format!("Обработчик: запуск предзагрузчика №{}", self.idx).into() }
 }
 
 impl HookInPreload {

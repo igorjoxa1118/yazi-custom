@@ -33,7 +33,7 @@ function M.copy_uri_list(list)
 	end
 end
 
--- TODO: remove
+-- TODO: удалить
 local path = tostring(rt.path.config_dir:join("plugins/clipboard.yazi/main.lua"))
 local try_compat = ya.sync(function(state, path)
 	if state._compat_loaded then
@@ -43,8 +43,8 @@ local try_compat = ya.sync(function(state, path)
 	local ok = pcall(dofile, path)
 	if ok then
 		ya.notify {
-			title = "Heads up:",
-			content = "`clipboard` is deprecated as a custom plugin name in favor of a built-in one.\n\nRename your `plugins/clipboard.yazi` to a different name, and update your `keymap.toml` to use the new name instead.",
+			title = "Обратите внимание:",
+			content = "`clipboard` больше не рекомендуется использовать в качестве имени пользовательского плагина, поскольку теперь это встроенный плагин.\n\nПереименуйте `plugins/clipboard.yazi` и обновите `keymap.toml`, указав новое имя.",
 			level = "warn",
 			timeout = 20,
 		}

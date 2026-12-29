@@ -69,7 +69,7 @@ impl Scheduler {
 		let handle = self.add(&mut r#in, |t| t.handle.clone());
 
 		if r#in.to.try_starts_with(&r#in.from).unwrap_or(false) && !r#in.to.covariant(&r#in.from) {
-			self.ops.out(r#in.id, FileOutMove::Fail("Cannot move directory into itself".to_owned()));
+			self.ops.out(r#in.id, FileOutMove::Fail("Нельзя переместить каталог внутрь самого себя".to_owned()));
 		} else {
 			self.file.submit(r#in, LOW);
 		}
@@ -81,7 +81,7 @@ impl Scheduler {
 		let handle = self.add(&mut r#in, |t| t.handle.clone());
 
 		if r#in.to.try_starts_with(&r#in.from).unwrap_or(false) && !r#in.to.covariant(&r#in.from) {
-			self.ops.out(r#in.id, FileOutCopy::Fail("Cannot copy directory into itself".to_owned()));
+			self.ops.out(r#in.id, FileOutCopy::Fail("Нельзя скопировать каталог внутрь самого себя".to_owned()));
 		} else {
 			self.file.submit(r#in, LOW);
 		}
@@ -101,13 +101,13 @@ impl Scheduler {
 		if !r#in.from.auth().same_service(r#in.to.auth()) {
 			return self
 				.ops
-				.out(r#in.id, FileOutHardlink::Fail("Cannot hardlink cross filesystem".to_owned()));
+				.out(r#in.id, FileOutHardlink::Fail("Нельзя создать жёсткую ссылку между разными файловыми системами".to_owned()));
 		}
 
 		if r#in.to.try_starts_with(&r#in.from).unwrap_or(false) && !r#in.to.covariant(&r#in.from) {
 			return self
 				.ops
-				.out(r#in.id, FileOutHardlink::Fail("Cannot hardlink directory into itself".to_owned()));
+				.out(r#in.id, FileOutHardlink::Fail("Нельзя создать жёсткую ссылку на каталог внутри самого себя".to_owned()));
 		}
 
 		self.file.submit(r#in, LOW);
@@ -137,7 +137,7 @@ impl Scheduler {
 		if r#in.target.kind().is_remote() {
 			self.file.submit(r#in, LOW);
 		} else {
-			self.ops.out(r#in.id, FileOutDownload::Fail("Cannot download non-remote file".to_owned()));
+			self.ops.out(r#in.id, FileOutDownload::Fail("Нельзя загрузить файл, который не находится в удалённой файловой системе".to_owned()));
 		}
 		handle
 	}
@@ -150,7 +150,7 @@ impl Scheduler {
 		if r#in.target.kind().is_remote() {
 			self.file.submit(r#in, LOW);
 		} else {
-			self.ops.out(r#in.id, FileOutUpload::Fail("Cannot upload non-remote file".to_owned()));
+			self.ops.out(r#in.id, FileOutUpload::Fail("Нельзя выгрузить файл, который не находится в удалённой файловой системе".to_owned()));
 		}
 	}
 

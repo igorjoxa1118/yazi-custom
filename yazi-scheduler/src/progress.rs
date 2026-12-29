@@ -3,14 +3,14 @@ use serde::Serialize;
 use crate::{CleanupState, TaskSummary, custom::CustomProg, dispatch_progress, fetch::FetchProg, file::{FileProgCopy, FileProgDelete, FileProgDownload, FileProgHardlink, FileProgLink, FileProgMove, FileProgTrash, FileProgUpload}, impl_from_prog, plugin::PluginProgEntry, preload::PreloadProg, process::{ProcessProgBg, ProcessProgBlock, ProcessProgOrphan}, size::SizeProg};
 
 pub trait Progress: Copy {
-	// Whether the task is still cooking or cleaning.
+	// Выполняется ли задача или её этап очистки.
 	fn running(self) -> bool;
 
-	// Whether the task succeeded, regardless cleanup.
-	// For tasks without a cleanup, this is the same as `success()`.
+	// Успешно ли завершилась основная задача, независимо от очистки.
+	// Для задач без этапа очистки это равнозначно `success()`.
 	fn cooked(self) -> bool;
 
-	// Whether the task fully succeeded, including cleanup if applicable.
+	// Полностью ли завершилась задача, включая очистку, если она предусмотрена.
 	fn success(self) -> bool {
 		match self.cleaned() {
 			None | Some(CleanupState::Success) => self.cooked(),
@@ -18,26 +18,26 @@ pub trait Progress: Copy {
 		}
 	}
 
-	// Whether the task fully failed.
+	// Полностью ли завершилась задача с ошибкой.
 	//
-	// For tasks with a collect phase, e.g. gathering files to copy:
-	//   collect failed, or cleanup failed if applicable, regardless main work.
-	// For tasks without a collect phase:
-	//   main work failed, or cleanup failed if applicable.
+	// Для задач с этапом сбора данных, например при подготовке файлов к копированию:
+	//   ошибка при сборе данных или, если предусмотрено, при очистке — независимо от основного этапа.
+	// Для задач без этапа сбора данных:
+	//   ошибка при выполнении основной работы или, если предусмотрено, при очистке.
 	fn failed(self) -> bool;
 
-	// Cleanup state if the task has a cleanup phase, otherwise `None`.
+	// Состояние очистки, если у задачи есть такой этап; иначе `None`.
 	fn cleaned(self) -> Option<CleanupState> { None }
 
-	// Optional percentage for UI display.
+	// Необязательное значение прогресса в процентах для отображения в интерфейсе.
 	fn percent(self) -> Option<f32> { None }
 
-	// Helper for tasks that are still cooking or cleaning.
+	// Вспомогательный метод для задач, которые ещё выполняются или очищаются.
 	fn cooking_or_cleaning(self, cooking: bool) -> bool {
 		cooking || (self.cooked() && self.cleaned() == Some(CleanupState::Pending))
 	}
 
-	// Helper for workload-based progress calculations.
+	// Вспомогательный метод для расчёта прогресса на основе объёма работы.
 	fn work_percent(self, processed: u64, workload: u64, total: u32) -> f32 {
 		if self.success() {
 			return 100.0;
@@ -59,7 +59,7 @@ pub trait Progress: Copy {
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
 #[serde(tag = "kind")]
 pub enum TaskProg {
-	// File
+	// Файловые операции
 	FileCopy(FileProgCopy),
 	FileMove(FileProgMove),
 	FileLink(FileProgLink),
@@ -68,43 +68,43 @@ pub enum TaskProg {
 	FileTrash(FileProgTrash),
 	FileDownload(FileProgDownload),
 	FileUpload(FileProgUpload),
-	// Plugin
+	// Плагины
 	PluginEntry(PluginProgEntry),
-	// Fetch
+	// Получение данных
 	Fetch(FetchProg),
-	// Preload
+	// Предзагрузка
 	Preload(PreloadProg),
-	// Size
+	// Подсчёт размера
 	Size(SizeProg),
-	// Process
+	// Процессы
 	ProcessBlock(ProcessProgBlock),
 	ProcessOrphan(ProcessProgOrphan),
 	ProcessBg(ProcessProgBg),
-	// Custom
+	// Пользовательские задачи
 	Custom(CustomProg),
 }
 
 impl_from_prog! {
-	// File
+	// Файловые операции
 	FileCopy(FileProgCopy), FileMove(FileProgMove), FileLink(FileProgLink), FileHardlink(FileProgHardlink), FileDelete(FileProgDelete), FileTrash(FileProgTrash), FileDownload(FileProgDownload), FileUpload(FileProgUpload),
-	// Plugin
+	// Плагины
 	PluginEntry(PluginProgEntry),
-	// Fetch
+	// Получение данных
 	Fetch(FetchProg),
-	// Preload
+	// Предзагрузка
 	Preload(PreloadProg),
-	// Size
+	// Подсчёт размера
 	Size(SizeProg),
-	// Process
+	// Процессы
 	ProcessBlock(ProcessProgBlock), ProcessOrphan(ProcessProgOrphan), ProcessBg(ProcessProgBg),
-	// Custom
+	// Пользовательские задачи
 	Custom(CustomProg),
 }
 
 impl From<TaskProg> for TaskSummary {
 	fn from(value: TaskProg) -> Self {
 		match value {
-			// File
+			// Файловые операции
 			TaskProg::FileCopy(p) => p.into(),
 			TaskProg::FileMove(p) => p.into(),
 			TaskProg::FileLink(p) => p.into(),
@@ -113,17 +113,17 @@ impl From<TaskProg> for TaskSummary {
 			TaskProg::FileTrash(p) => p.into(),
 			TaskProg::FileDownload(p) => p.into(),
 			TaskProg::FileUpload(p) => p.into(),
-			// Plugin
+			// Плагины
 			TaskProg::PluginEntry(p) => p.into(),
-			// Prework
+			// Подготовительный этап
 			TaskProg::Fetch(p) => p.into(),
 			TaskProg::Preload(p) => p.into(),
 			TaskProg::Size(p) => p.into(),
-			// Process
+			// Процессы
 			TaskProg::ProcessBlock(p) => p.into(),
 			TaskProg::ProcessOrphan(p) => p.into(),
 			TaskProg::ProcessBg(p) => p.into(),
-			// Custom
+			// Пользовательские задачи
 			TaskProg::Custom(p) => p.into(),
 		}
 	}
@@ -146,7 +146,7 @@ impl Progress for TaskProg {
 impl TaskProg {
 	pub(crate) fn is_user(self) -> bool {
 		match self {
-			// File
+			// Файловые операции
 			Self::FileCopy(_) => true,
 			Self::FileMove(_) => true,
 			Self::FileLink(_) => true,
@@ -155,17 +155,17 @@ impl TaskProg {
 			Self::FileTrash(_) => true,
 			Self::FileDownload(_) => true,
 			Self::FileUpload(_) => true,
-			// Plugin
+			// Плагины
 			Self::PluginEntry(_) => true,
-			// Prework
+			// Подготовительный этап
 			Self::Fetch(_) => false,
 			Self::Preload(_) => false,
 			Self::Size(_) => false,
-			// Process
+			// Процессы
 			Self::ProcessBlock(_) => true,
 			Self::ProcessOrphan(_) => true,
 			Self::ProcessBg(_) => true,
-			// Custom
+			// Пользовательские задачи
 			Self::Custom(_) => true,
 		}
 	}

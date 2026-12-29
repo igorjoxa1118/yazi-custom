@@ -11,7 +11,7 @@ inventory::submit! {
 					lua,
 					"{}: `File:icon()` is deprecated, use `th.icon:match(file)` instead"
 				);
-				// TODO: use a cache
+				// TODO: использовать кэш
 				Ok(THEME.icon.matches(me, false))
 			});
 		},

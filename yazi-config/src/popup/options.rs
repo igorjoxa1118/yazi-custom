@@ -93,7 +93,7 @@ impl ConfirmCfg {
 		let mut lines = Vec::with_capacity(len.min(max + 1));
 		for (i, s) in it.into_iter().enumerate() {
 			if i >= max {
-				lines.push(format!("... and {} more", len - max));
+				lines.push(format!("... и ещё {}", len - max));
 				break;
 			}
 			lines.push(s.to_strand().into_string_lossy());
@@ -105,7 +105,7 @@ impl ConfirmCfg {
 		let mut lines = Vec::with_capacity(files.len().min(max + 1));
 		for (i, f) in files.iter().enumerate() {
 			if i >= max {
-				lines.push(Line::raw(format!("... and {} more", files.len() - max)));
+				lines.push(Line::raw(format!("... и ещё {}", files.len() - max)));
 				break;
 			}
 

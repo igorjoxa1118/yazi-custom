@@ -11,7 +11,7 @@ use super::{MgrRatio, MouseEvents};
 pub struct Mgr {
 	pub ratio: SyncCell<MgrRatio>,
 
-	// Sorting
+	// Сортировка
 	pub sort_by:        SyncCell<SortBy>,
 	pub sort_sensitive: SyncCell<bool>,
 	pub sort_reverse:   SyncCell<bool>,
@@ -19,7 +19,7 @@ pub struct Mgr {
 	pub sort_translit:  SyncCell<bool>,
 	pub sort_fallback:  SyncCell<SortFallback>,
 
-	// Display
+	// Отображение
 	#[serde(deserialize_with = "deserialize_linemode")]
 	pub linemode:     ArcSwap<String>,
 	pub show_hidden:  SyncCell<bool>,
@@ -34,7 +34,7 @@ where
 {
 	let s = String::deserialize(deserializer)?;
 	if s.is_empty() || s.len() > 20 {
-		return Err(de::Error::custom("linemode must be between 1 and 20 characters."));
+		return Err(de::Error::custom("linemode должен содержать от 1 до 20 символов."));
 	}
 
 	Ok(s.into_pointee())

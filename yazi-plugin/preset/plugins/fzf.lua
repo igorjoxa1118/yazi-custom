@@ -13,7 +13,7 @@ function M:entry()
 
 	local cwd, selected = state()
 	if cwd.spec.is_virtual then
-		return ya.notify { title = "Fzf", content = "Not supported under virtual filesystems", timeout = 5, level = "warn" }
+		return ya.notify { title = "Fzf", content = "Не поддерживается в виртуальных файловых системах", timeout = 5, level = "warn" }
 	end
 
 	local permit = ui.hide()
@@ -54,7 +54,7 @@ function M.run_with(cwd, selected)
 		:spawn()
 
 	if not child then
-		return nil, Err("Failed to start `fzf`, error: %s", err)
+		return nil, Err("Не удалось запустить `fzf`: %s", err)
 	end
 
 	for _, u in ipairs(selected) do
@@ -66,9 +66,9 @@ function M.run_with(cwd, selected)
 
 	local output, err = child:wait_with_output()
 	if not output then
-		return nil, Err("Cannot read `fzf` output, error: %s", err)
+		return nil, Err("Не удалось прочитать вывод `fzf`: %s", err)
 	elseif not output.status.success and output.status.code ~= 130 then
-		return nil, Err("`fzf` exited with error code %s", output.status.code)
+		return nil, Err("`fzf` завершился с кодом ошибки %s", output.status.code)
 	end
 	return output.stdout, nil
 end

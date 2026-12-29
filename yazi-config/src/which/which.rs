@@ -5,7 +5,7 @@ use super::SortBy;
 
 #[derive(Debug, Deserialize, DeserializeOver, DeserializeOver2, Serialize)]
 pub struct Which {
-	// Sorting
+	// Сортировка
 	pub sort_by:        SortBy,
 	pub sort_sensitive: bool,
 	pub sort_reverse:   bool,

@@ -45,10 +45,10 @@ function M:preload(job)
 		:output()
 
 	if not output then
-		return true, Err("Failed to start `pdftoppm`, error: %s", err)
+		return true, Err("Не удалось запустить `pdftoppm`: %s", err)
 	elseif not output.status.success then
 		local pages = job.skip > 0 and tonumber(output.stderr:match("the last page %((%d+)%)"))
-		return true, Err("Failed to convert PDF to image, stderr: %s", output.stderr), pages
+		return true, Err("Не удалось преобразовать PDF в изображение, stderr: %s", output.stderr), pages
 	end
 
 	return ya.image_precache(Url(cache .. ".jpg"), cache)

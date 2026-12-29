@@ -30,7 +30,7 @@ impl AppProxy {
 	}
 }
 
-// --- Mgr
+// --- Менеджер
 pub struct MgrProxy;
 
 impl MgrProxy {
