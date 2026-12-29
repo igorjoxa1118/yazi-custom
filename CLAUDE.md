@@ -1,1 +1,1 @@
-AGENTS.md
+/home/vir0id/Загрузки/repository/waybar/yazi-custom/AGENTS.md
