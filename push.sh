@@ -60,7 +60,7 @@ echo -e "\n${BRed}[*] Your Current Branch : ${BYellow}${Branch}${RESET_COLOR}"
 
 # get new updates if it founded #
 echo -e "\n${BPurple}[+] Updating Repo... \n${RESET_COLOR}"
-git pull
+git pull mine "$Branch"
 
 echo -e "\n${BPurple}[+] Adding new changes to the repo... \n${RESET_COLOR}"
 git add --all .
@@ -87,7 +87,7 @@ fi
 
 # push to repo #
 echo ""
-git push -u origin $Branch
+git push -u mine "$Branch"
 
 # Проверяем успешность пуша, чтобы не писать DONE при ошибке авторизации
 if [ $? -eq 0 ]; then
